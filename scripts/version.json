@@ -1,0 +1,12 @@
+{
+"project": "GM SCRIPT SERVER",
+"version": "1.0.0",
+"build": 1,
+"channel": "stable",
+"status": "active",
+"minimum_app_version": "1.0.0",
+"release_notes": "Initial GM script repository release",
+"package": "com.mobile.legends",
+"archive": "files/files.zip",
+"force_update": false
+}
