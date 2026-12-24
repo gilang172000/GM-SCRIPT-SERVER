@@ -1,0 +1,24 @@
+{
+"project": "GM SCRIPT SERVER",
+"update_system": "remote",
+"enabled": true,
+"channel": "stable",
+"check_interval": "on_launch",
+"download": {
+"enabled": true,
+"archive": "files/files.zip",
+"verify_sha256": true,
+"preserve_folders": true
+},
+"installation": {
+"extract_enabled": true,
+"require_user_permission": true,
+"overwrite_existing": false,
+"target": "dragon2017/assets"
+},
+"security": {
+"verify_manifest": true,
+"reject_invalid_archive": true,
+"execute_remote_scripts": false
+}
+}
