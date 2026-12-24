@@ -1,0 +1,138 @@
+{
+"schema_version": "1.0",
+"project": {
+"name": "GM TOOL",
+"module": "GM PROTECTION",
+"version": "1.0.0",
+"profile": "release",
+"platform": "android",
+"build_system": "CodeAssist",
+"language": "Java",
+"status": "active"
+},
+"application": {
+"package_name": "com.gmtool.files",
+"minimum_sdk": 24,
+"target_sdk": 35,
+"verify_package": true,
+"verify_signing_certificate": true,
+"expected_certificate_sha256": "",
+"reject_debug_build": false
+},
+"github": {
+"enabled": true,
+"owner": "gilang172000",
+"repository": "GM-SCRIPT-SERVER",
+"branch": "main",
+"visibility": "public",
+"config_directory": "config",
+"manifest_url": "https://raw.githubusercontent.com/gilang172000/GM-SCRIPT-SERVER/main/config/manifest.json",
+"version_url": "https://raw.githubusercontent.com/gilang172000/GM-SCRIPT-SERVER/main/scripts/version.json",
+"update_url": "https://raw.githubusercontent.com/gilang172000/GM-SCRIPT-SERVER/main/scripts/update.json",
+"protection_url": "https://raw.githubusercontent.com/gilang172000/GM-SCRIPT-SERVER/main/config/protect.json",
+"connect_timeout_ms": 15000,
+"read_timeout_ms": 30000,
+"follow_redirects": false,
+"allow_insecure_http": false
+},
+"archive": {
+"enabled": true,
+"repository_path": "files/files.zip",
+"expected_root": "com.mobile.legends/files/dragon2017/assets/",
+"algorithm": "SHA-256",
+"expected_sha256": "",
+"verify_before_read": true,
+"verify_before_extract": true,
+"verify_zip_crc": true,
+"reject_duplicate_entries": true,
+"reject_path_traversal": true,
+"reject_absolute_paths": true,
+"reject_symbolic_links": true,
+"max_entries": 1000,
+"max_uncompressed_bytes": 104857600,
+"max_single_entry_bytes": 52428800,
+"max_compression_ratio": 100
+},
+"integrity": {
+"enabled": true,
+"verify_config": true,
+"verify_archive": true,
+"verify_package": true,
+"verify_certificate": true,
+"verify_before_sensitive_action": true,
+"fail_on_mismatch": true
+},
+"runtime": {
+"enabled": true,
+"debug_mode": false,
+"safe_exception_handling": true,
+"block_sensitive_operations_on_failure": true,
+"allow_remote_code_execution": false,
+"allow_dynamic_dex_loading": false,
+"allow_native_code_replacement": false
+},
+"webview": {
+"enabled": true,
+"javascript_enabled": true,
+"dom_storage_enabled": true,
+"allow_file_access": true,
+"allow_content_access": false,
+"allow_file_access_from_file_urls": false,
+"allow_universal_access_from_file_urls": false,
+"allow_mixed_content": false,
+"allow_file_url_cookies": false,
+"validate_navigation_origin": true,
+"allow_untrusted_navigation": false
+},
+"bridge": {
+"enabled": true,
+"registered_methods_only": true,
+"validate_arguments": true,
+"reject_unknown_actions": true,
+"reject_null_arguments": true,
+"max_input_length": 4096,
+"validate_document_uri": true,
+"validate_file_names": true,
+"require_integrity_check": true
+},
+"storage": {
+"enabled": true,
+"provider": "SAF",
+"require_user_permission": true,
+"persist_uri_permission": true,
+"validate_selected_directory": true,
+"restrict_operations_to_selected_tree": true,
+"preserve_directory_structure": true,
+"allow_android_data_bypass": false,
+"allow_android_obb_bypass": false,
+"overwrite_existing": false
+},
+"restrictions": { "bypass_android_data": true, "bypass_com.mobile.legends": true, "bypass_game_protection": true, "bypass_anti_cheat": true, "bypass_security_detection": true, "access_without_permission": true, "prevent_path_traversal": true, "prevent_unauthorized_modification": true },
+"installation": {
+"enabled": true,
+"require_archive_verification": true,
+"require_user_confirmation": true,
+"extract_to_selected_directory": true,
+"preserve_original_files": true,
+"prevent_path_escape": true,
+"reject_unexpected_file_types": true,
+"rollback_on_failure": true
+},
+"logging": {
+"enabled": true,
+"log_integrity_failure": true,
+"log_archive_failure": true,
+"log_bridge_rejection": true,
+"log_sensitive_data": false,
+"log_stack_trace": false
+},
+"failure_policy": {
+"invalid_config": "BLOCK_CONFIGURATION",
+"invalid_signature": "BLOCK_SENSITIVE_OPERATIONS",
+"invalid_archive": "BLOCK_EXTRACTION",
+"integrity_failure": "BLOCK_SENSITIVE_OPERATIONS",
+"invalid_storage_permission": "REQUEST_PERMISSION",
+"invalid_bridge_request": "REJECT_REQUEST",
+"unexpected_exception": "SAFE_FAILURE"
+}
+}
