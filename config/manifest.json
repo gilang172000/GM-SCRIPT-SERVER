@@ -1,21 +1,21 @@
 {
-"project": "GM SCRIPT SERVER",
-"version": "1.0.0",
-"channel": "stable",
-"status": "active",
-"target_package": "com.mobile.legends",
-"archive": {
-"type": "zip",
-"path": "files/files.zip",
-"sha256": "9fd0cf05d3a92a890ac2196de7a245978b3a0e830ab58e04a971a379bb6e1fff"
-},
-"storage": {
-"root": "dragon2017/assets",
-"preserve_directory_structure": true
-},
-"update": {
-"enabled": true,
-"check_version": true,
-"verify_integrity": true
-}
+  "project": "GM SCRIPT SERVER",
+  "version": "1.0.0",
+  "channel": "stable",
+  "status": "active",
+  "target_package": "com.mobile.legends",
+  "archive": {
+    "type": "zip",
+    "path": "files/files.zip",
+    "sha256": "9fd0cf05d3a92a890ac2196de7a245978b3a0e830ab58e04a971a379bb6e1fff"
+  },
+  "storage": {
+    "root": "com.mobile.legends",
+    "preserve_directory_structure": true
+  },
+  "update": {
+    "enabled": true,
+    "check_version": true,
+    "verify_integrity": true
+  }
 }
