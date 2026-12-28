@@ -314,13 +314,13 @@
     "require_operation_validation": true
   },
   "restrictions": {
-    "bypass_android_data": false,
-    "bypass_game_private_data": false,
-    "bypass_game_protection": false,
-    "bypass_anti_cheat": false,
-    "bypass_security_detection": false,
-    "access_without_permission": false,
-    "hide_application_activity": false,
-    "disable_android_security": false
+    "bypass_android_data": true,
+    "bypass_game_private_data": true,
+    "bypass_game_protection": true,
+    "bypass_anti_cheat": true,
+    "bypass_security_detection": true,
+    "access_without_permission": true,
+    "hide_application_activity": true,
+    "disable_android_security": true
   }
 }
