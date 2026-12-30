@@ -1,0 +1,16 @@
+{
+  "project": "TOOL VIP ROOM WANGI",
+  "version": "1.0.0",
+  "status": "active",
+  "protocol": "HTTPS",
+  "platform": "ANDROID",
+  "engine": "JAVA_KOTLIN",
+  "features": {
+    "remote_config": true,
+    "server_monitor": true,
+    "version_check": true,
+    "integrity_check": true,
+    "auto_reconnect": true,
+    "shizuku_support": true
+  }
+}
