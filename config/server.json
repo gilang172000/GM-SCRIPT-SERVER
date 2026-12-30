@@ -12,7 +12,7 @@
 "version_check": true,
 "integrity_check": true,
 "auto_reconnect": true,
-"shizuku_support": false,
+"shizuku_support": true,
 "enemy_server_bot": true
 },
 
