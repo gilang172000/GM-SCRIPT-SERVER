@@ -1,16 +1,72 @@
 {
-  "project": "TOOL VIP ROOM WANGI",
-  "version": "1.0.0",
-  "status": "active",
-  "protocol": "HTTPS",
-  "platform": "ANDROID",
-  "engine": "JAVA_KOTLIN",
-  "features": {
-    "remote_config": true,
-    "server_monitor": true,
-    "version_check": true,
-    "integrity_check": true,
-    "auto_reconnect": true,
-    "shizuku_support": true
-  }
+"project": "TOOL VIP ROOM WANGI",
+"version": "1.0.0",
+"status": "active",
+"protocol": "HTTPS",
+"platform": "ANDROID",
+"engine": "JAVA_KOTLIN",
+
+"features": {
+"remote_config": true,
+"server_monitor": true,
+"version_check": true,
+"integrity_check": true,
+"auto_reconnect": true,
+"shizuku_support": false,
+"enemy_server_bot": true
+},
+
+"enemy_server_bot": {
+"enabled": true,
+"mode": "PASSIVE_MONITOR",
+"all_tier_support": true,
+"rank_monitor": [
+"WARRIOR",
+"ELITE",
+"MASTER",
+"GRANDMASTER",
+"EPIC",
+"LEGEND",
+"MYTHIC",
+"MYTHICAL_HONOR",
+"MYTHICAL_GLORY",
+"MYTHICAL_IMMORTAL"
+],
+"monitoring": {
+"server_status": true,
+"latency_monitor": true,
+"packet_loss_monitor": true,
+"connection_stability": true,
+"server_response_time": true,
+"timeout_detection": true
+},
+"bot_control": {
+"automatic_monitoring": true,
+"automatic_reconnect": true,
+"automatic_status_report": true,
+"attack_mode": false,
+"traffic_flooding": false,
+"server_disruption": false
+}
+},
+
+"security": {
+"https_only": true,
+"verify_ssl": true,
+"verify_sha256": true,
+"integrity_check": true
+},
+
+"game": {
+"target_package": "com.mobile.legends",
+"integration_mode": "MONITOR_ONLY"
+},
+
+"logging": {
+"enabled": true,
+"connection_log": true,
+"latency_log": true,
+"server_status_log": true,
+"error_log": true
+}
 }
