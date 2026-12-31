@@ -1,8 +1,60 @@
 {
-"project": "TOOL VIP ROOM WANGI",
-"version": "2.0.0",
-"build": 2,
-"status": "active",
-"minimum_app_version": "1.0.0",
-"force_update": false
+  "project": "TOOL VIP ROOM WANGI",
+  "version": "3.0.0",
+  "build": 3,
+  "status": "active",
+
+  "platform": "android",
+  "package": "com.gm.viproom",
+  "channel": "stable",
+
+  "minimum_app_version": "2.0.0",
+  "latest_app_version": "3.0.0",
+
+  "update": {
+    "enabled": true,
+    "check_on_launch": true,
+    "force_update": false,
+    "automatic_download": false,
+    "automatic_install": false
+  },
+
+  "server": {
+    "provider": "github",
+    "repository": "gilang172000/GM-SCRIPT-SERVER",
+    "branch": "main",
+    "manifest": "config/manifest.json",
+    "configuration": "config/server.json",
+    "status": "config/status.json",
+    "protection": "config/protect.json"
+  },
+
+  "compatibility": {
+    "android_minimum": 8,
+    "android_target": "latest_supported",
+    "target_package": "com.mobile.legends"
+  },
+
+  "integrity": {
+    "enabled": true,
+    "algorithm": "SHA-256",
+    "verify_before_update": true,
+    "reject_modified_files": true
+  },
+
+  "release": {
+    "name": "TOOL VIP ROOM WANGI V3",
+    "channel": "stable",
+    "release_status": "active",
+    "notes": "GitHub remote configuration and passive connection monitoring."
+  },
+
+  "logging": {
+    "enabled": true,
+    "version_check_log": true,
+    "update_log": true,
+    "error_log": true
+  },
+
+  "message": "VERSION CONFIGURATION ACTIVE"
 }
