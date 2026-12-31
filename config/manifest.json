@@ -1,0 +1,11 @@
+{
+"project": "TOOL VIP ROOM WANGI",
+"version": "2.0.0",
+"channel": "stable",
+"status": "active",
+"platform": "android",
+"package": "com.gm.viproom",
+"config": "config/server.json",
+"update_enabled": true,
+"verify_integrity": true
+}
