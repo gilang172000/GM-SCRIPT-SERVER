@@ -45,130 +45,37 @@
     "enabled": true,
     "status": "active",
     "schema_version": 1,
+    "storage": "LOCAL",
     "allow_create": true,
     "allow_join": true,
     "allow_leave": true,
     "allow_delete": true,
-    "synchronization": true,
-    "refresh_interval_seconds": 30,
-    "max_members": 5,
+    "max_rooms": 500,
+    "max_members": 100,
+    "unique_random_id": true,
+    "room_history": true,
+    "persistent_storage": true,
     "data": []
-  },
-
-  "teams": {
-    "enabled": true,
-    "status": "active",
-    "schema_version": 1,
-    "allow_create": true,
-    "allow_join": true,
-    "allow_invite": true,
-    "allow_remove_member": true,
-    "allow_leave": true,
-    "allow_change_leader": true,
-    "synchronization": true,
-    "refresh_interval_seconds": 30,
-    "max_members": 5,
-
-    "roles": [
-      "EXP",
-      "GOLD",
-      "MID",
-      "JUNGLE",
-      "ROAM"
-    ],
-
-    "member_features": {
-      "profile": true,
-      "rank": true,
-      "preferred_role": true,
-      "readiness_status": true,
-      "team_history": true
-    },
-
-    "data": []
-  },
-
-  "party": {
-    "enabled": true,
-    "status": "active",
-    "allow_solo": true,
-    "allow_duo": true,
-    "allow_trio": true,
-    "allow_full_party": true,
-
-    "modes": {
-      "solo": 1,
-      "duo": 2,
-      "trio": 3,
-      "full_party": 5
-    },
-
-    "max_members": 5,
-    "respect_official_matchmaking": true
-  },
-
-  "rank": {
-    "enabled": true,
-    "status": "active",
-
-    "supported_tiers": [
-      "WARRIOR",
-      "ELITE",
-      "MASTER",
-      "GRANDMASTER",
-      "EPIC",
-      "LEGEND",
-      "MYTHIC",
-      "MYTHICAL_HONOR",
-      "MYTHICAL_GLORY",
-      "MYTHICAL_IMMORTAL"
-    ],
-
-    "features": {
-      "rank_profile": true,
-      "rank_filter": true,
-      "team_rank_summary": true,
-      "rank_history": true,
-      "rank_recommendation": true
-    },
-
-    "respect_official_matchmaking": true
   },
 
   "room_management": {
     "enabled": true,
     "status": "active",
     "features": {
-      "create_room": true,
-      "join_room": true,
-      "leave_room": true,
-      "delete_room": true,
+      "create_random_id": true,
+      "enter_room_id": true,
+      "copy_room_id": true,
       "room_history": true,
       "room_member_list": true,
-      "room_status": true,
-      "party_integration": true,
-      "team_integration": true
+      "delete_room": true
     }
   },
 
-  "enemy_analysis": {
+  "game_launcher": {
     "enabled": true,
     "status": "active",
-
-    "features": {
-      "match_analysis": true,
-      "opponent_pattern_analysis": true,
-      "team_composition_analysis": true,
-      "strategy_recommendation": true,
-      "counter_pick_recommendation": true,
-      "match_history_analysis": true,
-      "role_analysis": true
-    },
-
-    "server_interference": false,
-    "enemy_server_cloning": false,
-    "enemy_account_access": false,
-    "matchmaking_manipulation": false
+    "package": "com.mobile.legends",
+    "launch_enabled": true
   },
 
   "performance": {
@@ -182,17 +89,6 @@
     "request_timeout_seconds": 15,
     "avoid_duplicate_requests": true,
     "automatic_retry": true
-  },
-
-  "synchronization": {
-    "enabled": true,
-    "automatic": true,
-    "verify_data": true,
-    "retry_on_failure": true,
-    "room_sync": true,
-    "team_sync": true,
-    "party_sync": true,
-    "sync_interval_seconds": 30
   },
 
   "security": {
