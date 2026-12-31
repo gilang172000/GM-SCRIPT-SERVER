@@ -1,136 +1,145 @@
 {
-  "schema_version": 3,
-  "project": "TOOL VIP ROOM WANGI",
-  "version": "3.0.0",
-  "status": "active",
-  "platform": "ANDROID",
-  "protocol": "HTTPS",
+"schema_version": 3,
+"project": "TOOL VIP ROOM WANGI",
+"version": "3.0.0",
+"status": "active",
+"platform": "ANDROID",
+"protocol": "HTTPS",
 
-  "github": {
-    "enabled": true,
-    "provider": "GITHUB",
-    "repository": "gilang172000/GM-SCRIPT-SERVER",
-    "branch": "main",
-    "config_path": "config/server.json",
-    "raw_url": "https://raw.githubusercontent.com/gilang172000/GM-SCRIPT-SERVER/main/config/server.json",
-    "connection_check": true,
-    "cache_enabled": false,
-    "timeout_ms": 15000
-  },
+"github": {
+"enabled": true,
+"provider": "GITHUB",
+"repository": "gilang172000/GM-SCRIPT-SERVER",
+"branch": "main",
+"config_path": "config/server.json",
+"raw_url": "https://raw.githubusercontent.com/gilang172000/GM-SCRIPT-SERVER/main/config/server.json",
+"connection_check": true,
+"cache_enabled": false,
+"timeout_ms": 15000,
+"follow_redirects": true,
+"require_http_200": true
+},
 
-  "services": {
-    "remote_config": {
-      "enabled": true,
-      "mode": "GITHUB_RAW",
-      "format": "JSON"
-    },
+"services": {
+"remote_config": {
+"enabled": true,
+"mode": "GITHUB_RAW",
+"format": "JSON",
+"read_only": true
+},
 
-    "health_check": {
-      "enabled": true,
-      "mode": "CONFIG_FETCH",
-      "check_http_status": true,
-      "expected_http_code": 200
-    },
+"health_check": {
+  "enabled": true,
+  "mode": "CONFIG_FETCH",
+  "check_http_status": true,
+  "expected_http_code": 200,
+  "validate_json": true,
+  "validate_schema": true
+},
 
-    "latency_monitor": {
-      "enabled": true,
-      "measure_http_response": true,
-      "record_response_time": true
-    },
+"latency_monitor": {
+  "enabled": true,
+  "measure_http_response": true,
+  "record_response_time": true,
+  "unit": "MILLISECONDS"
+},
 
-    "timeout_monitor": {
-      "enabled": true,
-      "timeout_ms": 15000,
-      "detect_timeout": true
-    },
+"timeout_monitor": {
+  "enabled": true,
+  "timeout_ms": 15000,
+  "detect_timeout": true
+},
 
-    "version_check": {
-      "enabled": true,
-      "minimum_version": "3.0.0",
-      "latest_version": "3.0.0",
-      "reject_older_version": true
-    },
+"version_check": {
+  "enabled": true,
+  "minimum_version": "3.0.0",
+  "latest_version": "3.0.0",
+  "reject_older_version": true
+},
 
-    "integrity_check": {
-      "enabled": true,
-      "algorithm": "SHA-256",
-      "verify_config": true,
-      "reject_invalid_hash": true,
-      "note": "SHA-256 verification must be implemented in ServerEngine.kt before activation."
-    },
+"integrity_check": {
+  "enabled": true,
+  "algorithm": "SHA-256",
+  "verify_config": true,
+  "reject_invalid_hash": true,
+  "hash_source": "TRUSTED_RELEASE_METADATA",
+  "note": "ServerEngine.kt must implement SHA-256 verification using a trusted expected hash."
+},
 
-    "connection_monitor": {
-      "enabled": true,
-      "interval_seconds": 60,
-      "automatic_reconnect": true,
-      "retry_on_failure": true,
-      "maximum_retry": 3
-    }
-  },
+"connection_monitor": {
+  "enabled": true,
+  "interval_seconds": 60,
+  "automatic_reconnect": true,
+  "retry_on_failure": true,
+  "maximum_retry": 3
+}
 
-  "monitoring": {
-    "enabled": true,
-    "mode": "PASSIVE_MONITOR",
-    "automatic_status_report": true,
-    "latency_monitor": true,
-    "connection_stability": true,
-    "timeout_detection": true,
-    "http_status_monitor": true,
-    "configuration_monitor": true,
-    "server_availability": true
-  },
+},
 
-  "game": {
-    "target_package": "com.mobile.legends",
-    "integration_mode": "MONITOR_ONLY",
-    "game_file_modification": true,
-    "game_memory_access": true,
-    "game_backend_modification": true
-  },
+"monitoring": {
+"enabled": true,
+"mode": "PASSIVE_MONITOR",
+"automatic_status_report": true,
+"latency_monitor": true,
+"connection_stability": true,
+"timeout_detection": true,
+"http_status_monitor": true,
+"configuration_monitor": true,
+"server_availability": true
+},
 
-  "security": {
-    "https_only": true,
-    "verify_ssl": true,
-    "reject_invalid_config": true,
-    "verify_repository": true,
-    "verify_package": true,
-    "allow_untrusted_configuration": true
-  },
+"game": {
+"target_package": "com.mobile.legends",
+"integration_mode": "MONITOR_ONLY",
+"game_file_modification": false,
+"game_memory_access": true,
+"game_backend_modification": true
+},
 
-  "logging": {
-    "enabled": true,
-    "connection_log": true,
-    "latency_log": true,
-    "server_status_log": true,
-    "error_log": true,
-    "configuration_log": true,
-    "timestamp": true
-  },
+"security": {
+"https_only": true,
+"verify_ssl": true,
+"reject_invalid_config": true,
+"verify_repository": true,
+"verify_package": true,
+"allow_untrusted_configuration": false,
+"allow_remote_code_execution": false
+},
 
-  "features": {
-    "shizuku_support": true,
-    "enemy_server_bot": true,
-    "remote_config": true,
-    "server_monitor": true,
-    "version_check": true,
-    "integrity_check": true,
-    "auto_reconnect": true,
-    "connection_retry": true,
-    "latency_monitor": true,
-    "health_check": true
-  },
+"logging": {
+"enabled": true,
+"connection_log": true,
+"latency_log": true,
+"server_status_log": true,
+"error_log": true,
+"configuration_log": true,
+"timestamp": true
+},
 
-  "runtime": {
-    "startup_check": true,
-    "background_monitoring": false,
-    "network_required": true,
-    "offline_mode": false,
-    "fail_safe": true
-  },
+"features": {
+"remote_config": true,
+"server_monitor": true,
+"version_check": true,
+"integrity_check": true,
+"auto_reconnect": true,
+"connection_retry": true,
+"latency_monitor": true,
+"health_check": true,
+"room_management": true,
+"team_management": true
+},
 
-  "response": {
-    "success_code": 200,
-    "success_message": "GM VIP ROOM WANGI SERVER ACTIVE",
-    "failure_message": "SERVER CONFIGURATION UNAVAILABLE"
-  }
+"runtime": {
+"startup_check": true,
+"background_monitoring": false,
+"network_required": true,
+"offline_mode": false,
+"fail_safe": true
+},
+
+"response": {
+"success_code": 200,
+"success_message": "GM VIP ROOM WANGI SERVER ACTIVE",
+"failure_message": "SERVER CONFIGURATION UNAVAILABLE"
+}
 }
