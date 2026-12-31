@@ -1,86 +1,109 @@
 {
-"project": "TOOL VIP ROOM WANGI",
-"package": "com.gm.viproom",
-"version": "1.0.0",
-"schema_version": 1,
-"status": "active",
+  "project": "TOOL VIP ROOM WANGI",
+  "package": "com.gm.viproom",
+  "version": "3.0.0",
+  "schema_version": 3,
+  "status": "active",
 
-"protection": {
-"enabled": true,
-"strict_mode": true,
-"validate_manifest": true,
-"validate_json": true,
-"verify_integrity": true,
-"require_https": true,
-"reject_invalid_config": true,
-"reject_unknown_fields": false
-},
+  "protection": {
+    "enabled": true,
+    "strict_mode": true,
+    "validate_manifest": true,
+    "validate_json": true,
+    "verify_integrity": true,
+    "require_https": true,
+    "reject_invalid_config": true,
+    "reject_unknown_fields": false
+  },
 
-"integrity": {
-"algorithm": "SHA-256",
-"verification_required": true,
-"reject_modified_files": true,
-"reject_empty_hash": true,
-"reject_mismatched_hash": true
-},
+  "integrity": {
+    "algorithm": "SHA-256",
+    "verification_required": true,
+    "reject_modified_files": true,
+    "reject_empty_hash": true,
+    "reject_mismatched_hash": true,
+    "hash_source": "trusted_manifest",
+    "verify_before_processing": true
+  },
 
-"network": {
-"enabled": true,
-"protocol": "HTTPS",
-"allow_http": false,
-"connection_timeout": 15000,
-"read_timeout": 15000,
-"auto_reconnect": true,
-"max_retries": 3
-},
+  "network": {
+    "enabled": true,
+    "protocol": "HTTPS",
+    "allow_http": false,
+    "connection_timeout": 15000,
+    "read_timeout": 15000,
+    "auto_reconnect": true,
+    "max_retries": 3,
+    "retry_delay_ms": 3000,
+    "verify_ssl": true
+  },
 
-"github": {
-"enabled": true,
-"owner": "gilang172000",
-"repository": "GM-SCRIPT-SERVER",
-"branch": "main",
-"config_path": "config",
-"server_config": "server.json",
-"status_config": "status.json",
-"protect_config": "protect.json"
-},
+  "github": {
+    "enabled": true,
+    "provider": "GITHUB",
+    "owner": "gilang172000",
+    "repository": "GM-SCRIPT-SERVER",
+    "branch": "main",
+    "config_path": "config",
+    "manifest_config": "manifest.json",
+    "server_config": "server.json",
+    "status_config": "status.json",
+    "protect_config": "protect.json",
+    "connection_check": true,
+    "verify_response": true
+  },
 
-"android_security": {
-"verify_application_package": true,
-"verify_server_response": true,
-"verify_configuration_version": true,
-"require_user_permission": true,
-"allow_unknown_installation": false
-},
+  "android_security": {
+    "verify_application_package": true,
+    "expected_package": "com.gm.viproom",
+    "verify_server_response": true,
+    "verify_configuration_version": true,
+    "require_user_permission": true,
+    "allow_unknown_installation": false,
+    "prevent_untrusted_configuration": true
+  },
 
-"shizuku": {
-"enabled": true,
-"require_authorization": true,
-"verify_service_connection": true,
-"execute_only_authorized_operations": true
-},
+  "shizuku": {
+    "enabled": false,
+    "require_authorization": true,
+    "verify_service_connection": true,
+    "execute_only_authorized_operations": true
+  },
 
-"game_safety": {
-"launch_supported_application": true,
-"process_injection": true,
-"memory_modification": true,
-"anti_cheat_bypass": true,
-"ban_evasion": true,
-"unauthorized_server_access": true
-},
+  "game_safety": {
+    "launch_supported_application": true,
+    "integration_mode": "MONITOR_ONLY",
+    "process_injection": false,
+    "memory_modification": false,
+    "anti_cheat_bypass": false,
+    "ban_evasion": false,
+    "unauthorized_server_access": false
+  },
 
-"script_security": {
-"remote_script_execution": true,
-"automatic_code_execution": true,
-"require_integrity_verification": true,
-"reject_untrusted_content": true
-},
+  "script_security": {
+    "remote_script_execution": false,
+    "automatic_code_execution": false,
+    "require_integrity_verification": true,
+    "reject_untrusted_content": true,
+    "allow_json_configuration": true,
+    "execute_unverified_files": false
+  },
 
-"error_handling": {
-"show_connection_errors": true,
-"show_integrity_errors": true,
-"show_authentication_errors": true,
-"log_security_events": true,
-"hide_sensitive_tokens": true
-}
+  "error_handling": {
+    "show_connection_errors": true,
+    "show_integrity_errors": true,
+    "show_authentication_errors": true,
+    "log_security_events": true,
+    "hide_sensitive_tokens": true,
+    "show_server_status": true
+  },
+
+  "logging": {
+    "enabled": true,
+    "connection_log": true,
+    "security_log": true,
+    "integrity_log": true,
+    "configuration_log": true,
+    "error_log": true
+  }
 }
