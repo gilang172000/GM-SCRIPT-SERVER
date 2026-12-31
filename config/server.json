@@ -53,8 +53,12 @@
     "max_rooms": 500,
     "max_members": 100,
     "unique_random_id": true,
+    "room_id_length": 7,
     "room_history": true,
     "persistent_storage": true,
+    "player_name_detection": false,
+    "external_mlbb_detection": false,
+    "live_synchronization": false,
     "data": []
   },
 
@@ -67,8 +71,26 @@
       "copy_room_id": true,
       "room_history": true,
       "room_member_list": true,
-      "delete_room": true
+      "delete_room": true,
+      "join_without_player_name": true
     }
+  },
+
+  "teams": {
+    "enabled": false,
+    "status": "not_configured",
+    "schema_version": 1,
+    "synchronization": false,
+    "data": []
+  },
+
+  "player_detection": {
+    "enabled": false,
+    "provider": "NONE",
+    "status": "unavailable",
+    "automatic_detection": false,
+    "detect_all_players": false,
+    "fake_player_data": false
   },
 
   "game_launcher": {
