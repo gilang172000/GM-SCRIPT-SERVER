@@ -1,35 +1,90 @@
 {
-  "schema_version": 1,
-  "project": "TOOL VIP ROOM WANGI",
-  "module": "TEAM MANAGEMENT",
-  "version": "1.0.0",
-  "status": "active",
-  "settings": {
-    "team_management": true,
-    "add_member": true,
-    "remove_member": true,
-    "view_members": true,
-    "member_profile": true,
-    "maximum_members": 20
-  },
-  "roles": [
-    {
-      "id": "OWNER",
-      "name": "Room Owner",
-      "permissions": [
-        "manage_room",
-        "manage_members",
-        "delete_room"
-      ]
-    },
-    {
-      "id": "MEMBER",
-      "name": "Team Member",
-      "permissions": [
-        "view_room",
-        "view_members"
-      ]
-    }
-  ],
-  "teams": []
+"schema_version": 1,
+"project": "TOOL VIP ROOM WANGI",
+"module": "TEAM MANAGEMENT",
+"version": "2.0.0",
+"status": "active",
+
+"server": {
+"enabled": true,
+"provider": "GITHUB",
+"repository": "gilang172000/GM-SCRIPT-SERVER",
+"branch": "main",
+"config_path": "config/teams.json",
+"protocol": "HTTPS",
+"connection_required": true
+},
+
+"settings": {
+"team_management": true,
+"add_member": true,
+"remove_member": true,
+"view_members": true,
+"member_profile": true,
+"maximum_members": 20,
+"duplicate_members": false,
+"empty_team_allowed": true,
+"owner_required": true,
+"automatic_sync": true,
+"sync_on_launch": true,
+"sync_interval_seconds": 60
+},
+
+"roles": [
+{
+"id": "OWNER",
+"name": "Room Owner",
+"permissions": [
+"manage_room",
+"manage_members",
+"add_member",
+"remove_member",
+"view_room",
+"view_members",
+"member_profile",
+"delete_room"
+]
+},
+{
+"id": "MEMBER",
+"name": "Team Member",
+"permissions": [
+"view_room",
+"view_members",
+"member_profile"
+]
+}
+],
+
+"connection": {
+"enabled": true,
+"require_https": true,
+"validate_http_status": true,
+"expected_http_code": 200,
+"validate_json": true,
+"validate_schema": true,
+"timeout_seconds": 15,
+"retry_enabled": true,
+"maximum_retries": 3
+},
+
+"synchronization": {
+"enabled": true,
+"source": "GITHUB",
+"mode": "READ_ONLY_CONFIGURATION",
+"preserve_local_data": true,
+"allow_empty_response": true,
+"last_sync": null
+},
+
+"security": {
+"enabled": true,
+"validate_team_id": true,
+"validate_member_id": true,
+"prevent_duplicate_members": true,
+"enforce_maximum_members": true,
+"protect_owner_role": true
+},
+
+"teams": []
 }
