@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "project": "TOOL VIP ROOM WANGI",
+  "module": "ROOM MANAGEMENT",
+  "version": "1.0.0",
+  "status": "active",
+  "settings": {
+    "room_creation": true,
+    "room_join": true,
+    "room_history": true,
+    "room_deletion": true,
+    "unique_room_id": true,
+    "maximum_members": 20,
+    "room_name_max_length": 40,
+    "require_room_id": true
+  },
+  "room_defaults": {
+    "visibility": "PRIVATE",
+    "status": "ACTIVE",
+    "allow_duplicate_members": false
+  },
+  "rooms": []
+}
