@@ -1,11 +1,60 @@
 {
-"project": "TOOL VIP ROOM WANGI",
-"version": "2.0.0",
-"channel": "stable",
-"status": "active",
-"platform": "android",
-"package": "com.gm.viproom",
-"config": "config/server.json",
-"update_enabled": true,
-"verify_integrity": true
+  "project": "TOOL VIP ROOM WANGI",
+  "version": "3.0.0",
+  "channel": "stable",
+  "status": "active",
+  "platform": "android",
+  "package": "com.gm.viproom",
+
+  "server": {
+    "provider": "github",
+    "repository": "gilang172000/GM-SCRIPT-SERVER",
+    "branch": "main",
+    "config": "config/server.json"
+  },
+
+  "remote_config": {
+    "enabled": true,
+    "format": "json",
+    "cache_enabled": false,
+    "check_on_launch": true,
+    "check_interval_seconds": 60
+  },
+
+  "update": {
+    "update_enabled": true,
+    "force_update": false,
+    "minimum_version": "2.0.0",
+    "channel": "stable",
+    "check_on_launch": true
+  },
+
+  "security": {
+    "https_only": true,
+    "verify_ssl": true,
+    "verify_integrity": true,
+    "integrity_algorithm": "SHA-256",
+    "reject_invalid_config": true
+  },
+
+  "monitoring": {
+    "enabled": true,
+    "mode": "PASSIVE_MONITOR",
+    "connection_check": true,
+    "latency_monitor": true,
+    "timeout_detection": true,
+    "automatic_status_report": true
+  },
+
+  "game": {
+    "target_package": "com.mobile.legends",
+    "integration_mode": "MONITOR_ONLY"
+  },
+
+  "logging": {
+    "enabled": true,
+    "connection_log": true,
+    "update_log": true,
+    "error_log": true
+  }
 }
