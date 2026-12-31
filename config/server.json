@@ -1,55 +1,91 @@
 {
-"project": "TOOL VIP ROOM WANGI",
-"version": "2.0.0",
-"status": "active",
-"protocol": "HTTPS",
-"platform": "ANDROID",
-"engine": "JAVA",
+  "schema_version": 3,
+  "project": "TOOL VIP ROOM WANGI",
+  "version": "3.0.0",
+  "status": "active",
+  "platform": "ANDROID",
+  "protocol": "HTTPS",
 
-"features": {
-"remote_config": true,
-"server_monitor": true,
-"version_check": true,
-"integrity_check": true,
-"auto_reconnect": true,
-"shizuku_support": false,
-"enemy_server_bot": false
-},
+  "github": {
+    "enabled": true,
+    "provider": "GITHUB",
+    "repository": "gilang172000/GM-SCRIPT-SERVER",
+    "branch": "main",
+    "config_path": "config/server.json",
+    "raw_url": "https://raw.githubusercontent.com/gilang172000/GM-SCRIPT-SERVER/main/config/server.json",
+    "connection_check": true,
+    "cache_enabled": false,
+    "timeout_ms": 15000
+  },
 
-"monitoring": {
-"enabled": true,
-"mode": "PASSIVE_MONITOR",
-"latency_monitor": true,
-"packet_loss_monitor": true,
-"connection_stability": true,
-"server_response_time": true,
-"timeout_detection": true,
-"automatic_status_report": true
-},
+  "services": {
+    "remote_config": {
+      "enabled": true,
+      "mode": "GITHUB_RAW"
+    },
+    "health_check": {
+      "enabled": true,
+      "check_http_status": true,
+      "expected_http_code": 200
+    },
+    "latency_monitor": {
+      "enabled": true,
+      "measure_http_response": true
+    },
+    "timeout_monitor": {
+      "enabled": true,
+      "timeout_ms": 15000
+    },
+    "version_check": {
+      "enabled": true,
+      "minimum_version": "3.0.0"
+    },
+    "integrity_check": {
+      "enabled": true,
+      "algorithm": "SHA-256",
+      "verify_config": true
+    },
+    "connection_monitor": {
+      "enabled": true,
+      "interval_seconds": 60
+    }
+  },
 
-"rank_monitor": {
-"enabled": true,
-"all_tier_support": true,
-"tiers": ["WARRIOR","ELITE","MASTER","GRANDMASTER","EPIC","LEGEND","MYTHIC","MYTHICAL_HONOR","MYTHICAL_GLORY","MYTHICAL_IMMORTAL"]
-},
+  "monitoring": {
+    "enabled": true,
+    "mode": "PASSIVE_MONITOR",
+    "automatic_status_report": true,
+    "latency_monitor": true,
+    "connection_stability": true,
+    "timeout_detection": true
+  },
 
-"security": {
-"https_only": true,
-"verify_ssl": true,
-"verify_sha256": true,
-"integrity_check": true
-},
+  "game": {
+    "target_package": "com.mobile.legends",
+    "integration_mode": "MONITOR_ONLY"
+  },
 
-"game": {
-"target_package": "com.mobile.legends",
-"integration_mode": "MONITOR_ONLY"
-},
+  "security": {
+    "https_only": true,
+    "verify_ssl": true,
+    "reject_invalid_config": true
+  },
 
-"logging": {
-"enabled": true,
-"connection_log": true,
-"latency_log": true,
-"server_status_log": true,
-"error_log": true
-}
+  "logging": {
+    "enabled": true,
+    "connection_log": true,
+    "latency_log": true,
+    "server_status_log": true,
+    "error_log": true
+  },
+
+  "features": {
+    "shizuku_support": false,
+    "enemy_server_bot": false,
+    "remote_config": true,
+    "server_monitor": true,
+    "version_check": true,
+    "integrity_check": true,
+    "auto_reconnect": true
+  }
 }
