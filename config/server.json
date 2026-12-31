@@ -1,10 +1,10 @@
 {
 "project": "TOOL VIP ROOM WANGI",
-"version": "1.0.0",
+"version": "2.0.0",
 "status": "active",
 "protocol": "HTTPS",
 "platform": "ANDROID",
-"engine": "JAVA_KOTLIN",
+"engine": "JAVA",
 
 "features": {
 "remote_config": true,
@@ -12,42 +12,25 @@
 "version_check": true,
 "integrity_check": true,
 "auto_reconnect": true,
-"shizuku_support": true,
-"enemy_server_bot": true
+"shizuku_support": false,
+"enemy_server_bot": false
 },
 
-"enemy_server_bot": {
+"monitoring": {
 "enabled": true,
 "mode": "PASSIVE_MONITOR",
-"all_tier_support": true,
-"rank_monitor": [
-"WARRIOR",
-"ELITE",
-"MASTER",
-"GRANDMASTER",
-"EPIC",
-"LEGEND",
-"MYTHIC",
-"MYTHICAL_HONOR",
-"MYTHICAL_GLORY",
-"MYTHICAL_IMMORTAL"
-],
-"monitoring": {
-"server_status": true,
 "latency_monitor": true,
 "packet_loss_monitor": true,
 "connection_stability": true,
 "server_response_time": true,
-"timeout_detection": true
+"timeout_detection": true,
+"automatic_status_report": true
 },
-"bot_control": {
-"automatic_monitoring": true,
-"automatic_reconnect": true,
-"automatic_status_report": true,
-"attack_mode": false,
-"traffic_flooding": false,
-"server_disruption": false
-}
+
+"rank_monitor": {
+"enabled": true,
+"all_tier_support": true,
+"tiers": ["WARRIOR","ELITE","MASTER","GRANDMASTER","EPIC","LEGEND","MYTHIC","MYTHICAL_HONOR","MYTHICAL_GLORY","MYTHICAL_IMMORTAL"]
 },
 
 "security": {
