@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "project": "TOOL VIP ROOM WANGI",
+  "module": "PERFORMANCE SYSTEM",
+  "version": "1.0.0",
+  "status": "active",
+  "settings": {
+    "fps_monitor": true,
+    "network_monitor": true,
+    "ram_monitor": true,
+    "temperature_monitor": true,
+    "lag_diagnostics": true,
+    "performance_profile": true,
+    "automatic_diagnostics": true
+  },
+  "monitoring": {
+    "interval_ms": 2000,
+    "ping_monitor": true,
+    "connection_monitor": true
+  },
+  "safety": {
+    "modify_game_files": false,
+    "modify_game_server": false,
+    "root_required": false
+  }
+}
