@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "project": "TOOL VIP ROOM WANGI",
+  "module": "TEAM MANAGEMENT",
+  "version": "1.0.0",
+  "status": "active",
+  "settings": {
+    "team_management": true,
+    "add_member": true,
+    "remove_member": true,
+    "view_members": true,
+    "member_profile": true,
+    "maximum_members": 20
+  },
+  "roles": [
+    {
+      "id": "OWNER",
+      "name": "Room Owner",
+      "permissions": [
+        "manage_room",
+        "manage_members",
+        "delete_room"
+      ]
+    },
+    {
+      "id": "MEMBER",
+      "name": "Team Member",
+      "permissions": [
+        "view_room",
+        "view_members"
+      ]
+    }
+  ],
+  "teams": []
+}
