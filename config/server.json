@@ -1,83 +1,214 @@
 {
-"schema_version": 4,
-"project": "TOOL VIP ROOM WANGI",
-"version": "4.0.0",
-"status": "active",
-"platform": "ANDROID",
-"protocol": "HTTPS",
+  "schema_version": 4,
+  "project": "TOOL VIP ROOM WANGI",
+  "version": "4.0.0",
+  "status": "active",
+  "platform": "ANDROID",
+  "protocol": "HTTPS",
 
-"github": {
-"enabled": true,
-"provider": "GITHUB",
-"repository": "gilang172000/GM-SCRIPT-SERVER",
-"branch": "main",
-"config_path": "config/server.json",
-"raw_enabled": true,
-"api_enabled": false,
-"auto_check": true,
-"check_interval_seconds": 60
-},
+  "github": {
+    "enabled": true,
+    "provider": "GITHUB",
+    "repository": "gilang172000/GM-SCRIPT-SERVER",
+    "branch": "main",
+    "config_path": "config/server.json",
+    "raw_enabled": true,
+    "api_enabled": false,
+    "auto_check": true,
+    "check_interval_seconds": 60
+  },
 
-"application": {
-"package": "com.gm.viproom",
-"minimum_version": "1.0.0",
-"target_package": "com.mobile.legends"
-},
+  "application": {
+    "package": "com.gm.viproom",
+    "minimum_version": "1.0.0",
+    "target_package": "com.mobile.legends"
+  },
 
-"server": {
-"enabled": true,
-"status": "active",
-"maintenance": false,
-"verify_response": true,
-"timeout_seconds": 15,
-"retry_count": 3
-},
+  "server": {
+    "enabled": true,
+    "status": "active",
+    "maintenance": false,
+    "verify_response": true,
+    "timeout_seconds": 15,
+    "retry_count": 3
+  },
 
-"protection": {
-"enabled": true,
-"status": "active",
-"verify_package": true,
-"verify_server_response": true,
-"reject_invalid_configuration": true
-},
+  "protection": {
+    "enabled": true,
+    "status": "active",
+    "verify_package": true,
+    "verify_server_response": true,
+    "reject_invalid_configuration": true
+  },
 
-"rooms": {
-"enabled": true,
-"status": "active",
-"schema_version": 1,
-"allow_create": true,
-"allow_join": true,
-"allow_leave": true,
-"allow_delete": true,
-"synchronization": true,
-"refresh_interval_seconds": 30,
-"data": []
-},
+  "rooms": {
+    "enabled": true,
+    "status": "active",
+    "schema_version": 1,
+    "allow_create": true,
+    "allow_join": true,
+    "allow_leave": true,
+    "allow_delete": true,
+    "synchronization": true,
+    "refresh_interval_seconds": 30,
+    "max_members": 5,
+    "data": []
+  },
 
-"teams": {
-"enabled": true,
-"status": "active",
-"schema_version": 1,
-"allow_create": true,
-"allow_join": true,
-"allow_leave": true,
-"synchronization": true,
-"refresh_interval_seconds": 30,
-"data": []
-},
+  "teams": {
+    "enabled": true,
+    "status": "active",
+    "schema_version": 1,
+    "allow_create": true,
+    "allow_join": true,
+    "allow_invite": true,
+    "allow_remove_member": true,
+    "allow_leave": true,
+    "allow_change_leader": true,
+    "synchronization": true,
+    "refresh_interval_seconds": 30,
+    "max_members": 5,
 
-"synchronization": {
-"enabled": true,
-"automatic": true,
-"verify_data": true,
-"retry_on_failure": true
-},
+    "roles": [
+      "EXP",
+      "GOLD",
+      "MID",
+      "JUNGLE",
+      "ROAM"
+    ],
 
-"response": {
-"connected": true,
-"require_http_200": true,
-"require_valid_json": true,
-"require_active_status": true,
-"never_fake_active": true
-}
+    "member_features": {
+      "profile": true,
+      "rank": true,
+      "preferred_role": true,
+      "readiness_status": true,
+      "team_history": true
+    },
+
+    "data": []
+  },
+
+  "party": {
+    "enabled": true,
+    "status": "active",
+    "allow_solo": true,
+    "allow_duo": true,
+    "allow_trio": true,
+    "allow_full_party": true,
+
+    "modes": {
+      "solo": 1,
+      "duo": 2,
+      "trio": 3,
+      "full_party": 5
+    },
+
+    "max_members": 5,
+    "respect_official_matchmaking": true
+  },
+
+  "rank": {
+    "enabled": true,
+    "status": "active",
+
+    "supported_tiers": [
+      "WARRIOR",
+      "ELITE",
+      "MASTER",
+      "GRANDMASTER",
+      "EPIC",
+      "LEGEND",
+      "MYTHIC",
+      "MYTHICAL_HONOR",
+      "MYTHICAL_GLORY",
+      "MYTHICAL_IMMORTAL"
+    ],
+
+    "features": {
+      "rank_profile": true,
+      "rank_filter": true,
+      "team_rank_summary": true,
+      "rank_history": true,
+      "rank_recommendation": true
+    },
+
+    "respect_official_matchmaking": true
+  },
+
+  "room_management": {
+    "enabled": true,
+    "status": "active",
+    "features": {
+      "create_room": true,
+      "join_room": true,
+      "leave_room": true,
+      "delete_room": true,
+      "room_history": true,
+      "room_member_list": true,
+      "room_status": true,
+      "party_integration": true,
+      "team_integration": true
+    }
+  },
+
+  "enemy_analysis": {
+    "enabled": true,
+    "status": "active",
+
+    "features": {
+      "match_analysis": true,
+      "opponent_pattern_analysis": true,
+      "team_composition_analysis": true,
+      "strategy_recommendation": true,
+      "counter_pick_recommendation": true,
+      "match_history_analysis": true,
+      "role_analysis": true
+    },
+
+    "server_interference": false,
+    "enemy_server_cloning": false,
+    "enemy_account_access": false,
+    "matchmaking_manipulation": false
+  },
+
+  "performance": {
+    "enabled": true,
+    "status": "active",
+    "lightweight_mode": true,
+    "background_workers": 1,
+    "automatic_cleanup": true,
+    "cache_enabled": true,
+    "cache_expiration_seconds": 120,
+    "request_timeout_seconds": 15,
+    "avoid_duplicate_requests": true,
+    "automatic_retry": true
+  },
+
+  "synchronization": {
+    "enabled": true,
+    "automatic": true,
+    "verify_data": true,
+    "retry_on_failure": true,
+    "room_sync": true,
+    "team_sync": true,
+    "party_sync": true,
+    "sync_interval_seconds": 30
+  },
+
+  "security": {
+    "enabled": true,
+    "verify_server": true,
+    "verify_package": true,
+    "reject_invalid_json": true,
+    "reject_unknown_schema": true,
+    "never_fake_active": true,
+    "never_store_github_token_in_apk": true
+  },
+
+  "response": {
+    "require_http_200": true,
+    "require_valid_json": true,
+    "require_active_status": true,
+    "never_fake_active": true
+  }
 }
