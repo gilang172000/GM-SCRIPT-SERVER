@@ -55,7 +55,8 @@
       "enabled": true,
       "algorithm": "SHA-256",
       "verify_config": true,
-      "reject_invalid_hash": true
+      "reject_invalid_hash": true,
+      "note": "SHA-256 verification must be implemented in ServerEngine.kt before activation."
     },
 
     "connection_monitor": {
@@ -93,7 +94,7 @@
     "reject_invalid_config": true,
     "verify_repository": true,
     "verify_package": true,
-    "allow_untrusted_configuration": false
+    "allow_untrusted_configuration": true
   },
 
   "logging": {
@@ -107,8 +108,8 @@
   },
 
   "features": {
-    "shizuku_support": false,
-    "enemy_server_bot": false,
+    "shizuku_support": true,
+    "enemy_server_bot": true,
     "remote_config": true,
     "server_monitor": true,
     "version_check": true,
