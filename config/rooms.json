@@ -1,23 +1,89 @@
 {
-  "schema_version": 1,
-  "project": "TOOL VIP ROOM WANGI",
-  "module": "ROOM MANAGEMENT",
-  "version": "1.0.0",
-  "status": "active",
-  "settings": {
-    "room_creation": true,
-    "room_join": true,
-    "room_history": true,
-    "room_deletion": true,
-    "unique_room_id": true,
-    "maximum_members": 20,
-    "room_name_max_length": 40,
-    "require_room_id": true
-  },
-  "room_defaults": {
-    "visibility": "PRIVATE",
-    "status": "ACTIVE",
-    "allow_duplicate_members": false
-  },
-  "rooms": []
+"schema_version": 1,
+"project": "TOOL VIP ROOM WANGI",
+"module": "ROOM MANAGEMENT",
+"version": "2.0.0",
+"status": "active",
+
+"server": {
+"enabled": true,
+"provider": "GITHUB",
+"repository": "gilang172000/GM-SCRIPT-SERVER",
+"branch": "main",
+"config_path": "config/rooms.json",
+"protocol": "HTTPS",
+"connection_required": true
+},
+
+"settings": {
+"room_management": true,
+"room_creation": true,
+"room_join": true,
+"room_history": true,
+"room_deletion": true,
+"unique_room_id": true,
+"maximum_members": 20,
+"room_name_max_length": 40,
+"require_room_id": true,
+"require_room_name": true,
+"allow_empty_room": true,
+"allow_duplicate_room_id": false,
+"allow_duplicate_members": false,
+"owner_required": true,
+"automatic_sync": true,
+"sync_on_launch": true,
+"sync_interval_seconds": 60
+},
+
+"room_defaults": {
+"visibility": "PRIVATE",
+"status": "ACTIVE",
+"allow_duplicate_members": false,
+"maximum_members": 20,
+"owner_role": "OWNER"
+},
+
+"room_rules": {
+"validate_room_id": true,
+"validate_room_name": true,
+"prevent_duplicate_room_id": true,
+"enforce_maximum_members": true,
+"require_owner": true,
+"protect_room_owner": true,
+"allow_owner_delete": true,
+"allow_member_join": true,
+"allow_member_leave": true
+},
+
+"connection": {
+"enabled": true,
+"require_https": true,
+"validate_http_status": true,
+"expected_http_code": 200,
+"validate_json": true,
+"validate_schema": true,
+"timeout_seconds": 15,
+"retry_enabled": true,
+"maximum_retries": 3
+},
+
+"synchronization": {
+"enabled": true,
+"source": "GITHUB",
+"mode": "READ_ONLY_CONFIGURATION",
+"preserve_local_data": true,
+"allow_empty_response": true,
+"last_sync": null
+},
+
+"security": {
+"enabled": true,
+"validate_room_id": true,
+"validate_member_id": true,
+"prevent_duplicate_members": true,
+"enforce_member_limit": true,
+"protect_owner": true
+},
+
+"rooms": []
 }
