@@ -21,33 +21,49 @@
   "services": {
     "remote_config": {
       "enabled": true,
-      "mode": "GITHUB_RAW"
+      "mode": "GITHUB_RAW",
+      "format": "JSON"
     },
+
     "health_check": {
       "enabled": true,
+      "mode": "CONFIG_FETCH",
       "check_http_status": true,
       "expected_http_code": 200
     },
+
     "latency_monitor": {
       "enabled": true,
-      "measure_http_response": true
+      "measure_http_response": true,
+      "record_response_time": true
     },
+
     "timeout_monitor": {
       "enabled": true,
-      "timeout_ms": 15000
+      "timeout_ms": 15000,
+      "detect_timeout": true
     },
+
     "version_check": {
       "enabled": true,
-      "minimum_version": "3.0.0"
+      "minimum_version": "3.0.0",
+      "latest_version": "3.0.0",
+      "reject_older_version": true
     },
+
     "integrity_check": {
       "enabled": true,
       "algorithm": "SHA-256",
-      "verify_config": true
+      "verify_config": true,
+      "reject_invalid_hash": true
     },
+
     "connection_monitor": {
       "enabled": true,
-      "interval_seconds": 60
+      "interval_seconds": 60,
+      "automatic_reconnect": true,
+      "retry_on_failure": true,
+      "maximum_retry": 3
     }
   },
 
@@ -57,18 +73,27 @@
     "automatic_status_report": true,
     "latency_monitor": true,
     "connection_stability": true,
-    "timeout_detection": true
+    "timeout_detection": true,
+    "http_status_monitor": true,
+    "configuration_monitor": true,
+    "server_availability": true
   },
 
   "game": {
     "target_package": "com.mobile.legends",
-    "integration_mode": "MONITOR_ONLY"
+    "integration_mode": "MONITOR_ONLY",
+    "game_file_modification": true,
+    "game_memory_access": true,
+    "game_backend_modification": true
   },
 
   "security": {
     "https_only": true,
     "verify_ssl": true,
-    "reject_invalid_config": true
+    "reject_invalid_config": true,
+    "verify_repository": true,
+    "verify_package": true,
+    "allow_untrusted_configuration": false
   },
 
   "logging": {
@@ -76,7 +101,9 @@
     "connection_log": true,
     "latency_log": true,
     "server_status_log": true,
-    "error_log": true
+    "error_log": true,
+    "configuration_log": true,
+    "timestamp": true
   },
 
   "features": {
@@ -86,6 +113,23 @@
     "server_monitor": true,
     "version_check": true,
     "integrity_check": true,
-    "auto_reconnect": true
+    "auto_reconnect": true,
+    "connection_retry": true,
+    "latency_monitor": true,
+    "health_check": true
+  },
+
+  "runtime": {
+    "startup_check": true,
+    "background_monitoring": false,
+    "network_required": true,
+    "offline_mode": false,
+    "fail_safe": true
+  },
+
+  "response": {
+    "success_code": 200,
+    "success_message": "GM VIP ROOM WANGI SERVER ACTIVE",
+    "failure_message": "SERVER CONFIGURATION UNAVAILABLE"
   }
 }
