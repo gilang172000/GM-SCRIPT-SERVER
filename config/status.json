@@ -1,7 +1,54 @@
 {
   "project": "TOOL VIP ROOM WANGI",
+  "version": "3.0.0",
   "status": "active",
   "maintenance": false,
-  "minimum_version": "1.0.0",
-  "message": "SERVER CONFIGURATION ACTIVE"
+
+  "platform": "android",
+  "package": "com.gm.viproom",
+  "channel": "stable",
+
+  "minimum_version": "2.0.0",
+  "latest_version": "3.0.0",
+
+  "services": {
+    "github_config": {
+      "enabled": true,
+      "status": "active"
+    },
+    "remote_config": {
+      "enabled": true,
+      "status": "active"
+    },
+    "server_monitor": {
+      "enabled": true,
+      "status": "active",
+      "mode": "PASSIVE_MONITOR"
+    },
+    "version_check": {
+      "enabled": true,
+      "status": "active"
+    },
+    "integrity_check": {
+      "enabled": true,
+      "status": "active",
+      "algorithm": "SHA-256"
+    }
+  },
+
+  "health": {
+    "endpoint": "github_raw",
+    "expected_http_code": 200,
+    "connection_check": true,
+    "timeout_detection": true,
+    "latency_monitor": true
+  },
+
+  "maintenance_info": {
+    "enabled": false,
+    "message": ""
+  },
+
+  "message": "SERVER CONFIGURATION ACTIVE",
+  "updated_at": "2026-12-31T00:00:00Z"
 }
