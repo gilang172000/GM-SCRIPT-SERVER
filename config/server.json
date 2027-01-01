@@ -81,7 +81,6 @@
 }
 },
 
-{
 "teams": {
 "enabled": true,
 "status": "active",
@@ -158,7 +157,6 @@
 "enabled": true,
 "provider": "LOCAL_ENGINE",
 "mode": "ROOM_SIMULATION",
-
 "maximum_bots": 5,
 "minimum_bot_count": 5,
 "required_bot_count": 5,
@@ -205,42 +203,6 @@
   "prevent_team_mixing": true
 }
 
-}
-}
-
-"synchronization": {
-  "enabled": true,
-  "sync_with_room_manager": true,
-  "sync_with_team_engine": true,
-  "sync_with_server_config": true,
-  "refresh_interval_seconds": 2,
-  "remove_duplicate_entries": true,
-  "validate_bot_count": true
-},
-
-"ai": {
-  "enabled": true,
-  "decision_engine": "EnemyBotEngine",
-  "team_coordination": true,
-  "target_selection": true,
-  "role_based_behavior": true,
-  "health_management": true,
-  "movement_simulation": true,
-  "skill_simulation": true,
-  "team_assistance": true,
-  "difficulty_scaling": true
-},
-
-"validation": {
-  "enabled": true,
-  "require_unique_id": true,
-  "require_valid_role": true,
-  "require_valid_slot": true,
-  "require_enemy_team": true,
-  "maximum_count_enforced": true,
-  "reject_invalid_bot": true
-}
-
 },
 
 "player_detection": {
@@ -249,85 +211,83 @@
 "status": "active",
 
 "detection": {
-    "automatic_detection": true,
-    "detect_all_players": true,
-    "detect_room_members": true,
-    "detect_team_members": true,
-    "detect_enemy_bots": true,
-    "detect_bot_slots": true,
-    "detect_team_a": true,
-    "detect_team_b": true
+  "automatic_detection": true,
+  "detect_all_players": true,
+  "detect_room_members": true,
+  "detect_team_members": true,
+  "detect_enemy_bots": true,
+  "detect_bot_slots": true,
+  "detect_team_a": true,
+  "detect_team_b": true
 },
 
 "player_data": {
-    "include_player_id": true,
-    "include_player_name": true,
-    "include_team_id": true,
-    "include_slot_id": true,
-    "require_valid_player_id": true,
-    "require_unique_player_id": true,
-    "allow_unknown_players": true,
-    "fake_player_data": false
+  "include_player_id": true,
+  "include_player_name": true,
+  "include_team_id": true,
+  "include_slot_id": true,
+  "require_valid_player_id": true,
+  "require_unique_player_id": true,
+  "allow_unknown_players": true,
+  "fake_player_data": false
 },
 
 "enemy_bot_detection": {
-    "enabled": true,
-    "detect_bot_id": true,
-    "detect_bot_name": true,
-    "detect_bot_role": true,
-    "detect_bot_difficulty": true,
-    "detect_bot_status": true,
-    "detect_bot_slot": true,
-    "maximum_bots": 5,
-    "team_id": "ENEMY_TEAM",
-    "prevent_player_clone": true,
-    "prevent_team_a_import": true
+  "enabled": true,
+  "detect_bot_id": true,
+  "detect_bot_name": true,
+  "detect_bot_role": true,
+  "detect_bot_difficulty": true,
+  "detect_bot_status": true,
+  "detect_bot_slot": true,
+  "maximum_bots": 5,
+  "team_id": "ENEMY_TEAM",
+  "prevent_player_clone": true,
+  "prevent_team_a_import": true
 },
 
 "team_separation": {
-    "enabled": true,
-    "team_a_id": "GM_PRO_TEAM",
-    "team_b_id": "ENEMY_TEAM",
-    "separate_player_data": true,
-    "separate_bot_data": true,
-    "prevent_cross_team_clone": true,
-    "prevent_duplicate_identity": true,
-    "preserve_team_a_data": true
+  "enabled": true,
+  "team_a_id": "GM_PRO_TEAM",
+  "team_b_id": "ENEMY_TEAM",
+  "separate_player_data": true,
+  "separate_bot_data": true,
+  "prevent_cross_team_clone": true,
+  "prevent_duplicate_identity": true,
+  "preserve_team_a_data": true
 },
 
 "synchronization": {
-    "enabled": true,
-    "sync_with_room_manager": true,
-    "sync_with_team_engine": true,
-    "sync_enemy_bots": true,
-    "sync_player_metadata": true,
-    "automatic_sync": true,
-    "refresh_interval_seconds": 2
+  "enabled": true,
+  "sync_with_room_manager": true,
+  "sync_with_team_engine": true,
+  "sync_enemy_bots": true,
+  "sync_player_metadata": true,
+  "automatic_sync": true,
+  "refresh_interval_seconds": 2
 },
 
 "validation": {
-    "enabled": true,
-    "validate_player_id": true,
-    "validate_player_name": true,
-    "validate_team_id": true,
-    "validate_slot_id": true,
-    "validate_bot_identity": true,
-    "prevent_duplicate_players": true,
-    "prevent_duplicate_bots": true,
-    "reject_invalid_data": true
+  "enabled": true,
+  "validate_player_id": true,
+  "validate_player_name": true,
+  "validate_team_id": true,
+  "validate_slot_id": true,
+  "validate_bot_identity": true,
+  "prevent_duplicate_players": true,
+  "prevent_duplicate_bots": true,
+  "reject_invalid_data": true
 },
 
 "security": {
-    "enabled": true,
-    "fake_player_data": false,
-    "fake_bot_data": false,
-    "allow_unverified_identity": false,
-    "verify_engine_response": true
-},
-
-"status": "ACTIVE"
-
+  "enabled": true,
+  "fake_player_data": false,
+  "fake_bot_data": false,
+  "allow_unverified_identity": false,
+  "verify_engine_response": true
 }
+
+},
 
 "room_integration": {
 "enabled": true,
@@ -344,245 +304,237 @@
 "detect_player_changes": true,
 
 "room_sync": {
-    "enabled": true,
-    "sync_room_id": true,
-    "sync_room_status": true,
-    "sync_room_capacity": true,
-    "sync_room_members": true,
-    "sync_room_metadata": true,
-    "validate_room_data": true
+  "enabled": true,
+  "sync_room_id": true,
+  "sync_room_status": true,
+  "sync_room_capacity": true,
+  "sync_room_members": true,
+  "sync_room_metadata": true,
+  "validate_room_data": true
 },
 
 "team_sync": {
-    "enabled": true,
-    "sync_team_a": true,
-    "sync_team_b": true,
-    "sync_team_metadata": true,
-    "preserve_team_separation": true,
-    "prevent_cross_team_clone": true
+  "enabled": true,
+  "sync_team_a": true,
+  "sync_team_b": true,
+  "sync_team_metadata": true,
+  "preserve_team_separation": true,
+  "prevent_cross_team_clone": true
 },
 
 "player_sync": {
-    "enabled": true,
-    "detect_player_join": true,
-    "detect_player_leave": true,
-    "detect_player_update": true,
-    "validate_player_identity": true,
-    "prevent_duplicate_player": true
+  "enabled": true,
+  "detect_player_join": true,
+  "detect_player_leave": true,
+  "detect_player_update": true,
+  "validate_player_identity": true,
+  "prevent_duplicate_player": true
 },
 
 "enemy_bot_sync": {
-    "enabled": true,
-    "sync_enemy_team_only": true,
-    "maximum_bots": 5,
-    "detect_bot_changes": true,
-    "detect_bot_slot_changes": true,
-    "preserve_bot_identity": true,
-    "prevent_player_clone": true
+  "enabled": true,
+  "sync_enemy_team_only": true,
+  "maximum_bots": 5,
+  "detect_bot_changes": true,
+  "detect_bot_slot_changes": true,
+  "preserve_bot_identity": true,
+  "prevent_player_clone": true
 },
 
 "monitoring": {
-    "enabled": true,
-    "refresh_interval_seconds": 2,
-    "automatic_refresh": true,
-    "detect_sync_failure": true,
-    "detect_connection_loss": true
+  "enabled": true,
+  "refresh_interval_seconds": 2,
+  "automatic_refresh": true,
+  "detect_sync_failure": true,
+  "detect_connection_loss": true
 },
 
 "validation": {
-    "enabled": true,
-    "validate_room_id": true,
-    "validate_team_id": true,
-    "validate_player_data": true,
-    "validate_bot_data": true,
-    "validate_slot_assignment": true,
-    "reject_invalid_data": true
+  "enabled": true,
+  "validate_room_id": true,
+  "validate_team_id": true,
+  "validate_player_data": true,
+  "validate_bot_data": true,
+  "validate_slot_assignment": true,
+  "reject_invalid_data": true
 },
 
 "recovery": {
-    "enabled": true,
-    "automatic_reconnect": true,
-    "automatic_resync": true,
-    "preserve_existing_room_data": true,
-    "prevent_duplicate_sync": true
+  "enabled": true,
+  "automatic_reconnect": true,
+  "automatic_resync": true,
+  "preserve_existing_room_data": true,
+  "prevent_duplicate_sync": true
 },
 
 "security": {
-    "enabled": true,
-    "reject_fake_player_data": true,
-    "reject_invalid_bot_identity": true,
-    "prevent_team_data_mixing": true
+  "enabled": true,
+  "reject_fake_player_data": true,
+  "reject_invalid_bot_identity": true,
+  "prevent_team_data_mixing": true
 }
 
-}
-
-"refresh": {
-    "enabled": true,
-    "refresh_interval_seconds": 2,
-    "refresh_on_room_change": true,
-    "refresh_on_player_join": true,
-    "refresh_on_player_leave": true
 },
-
-"validation": {
-    "enabled": true,
-    "validate_player_id": true,
-    "validate_player_name": true,
-    "validate_team_id": true,
-    "validate_slot_id": true,
-    "prevent_duplicate_players": true,
-    "prevent_invalid_data": true
-},
-
-"server_sync": {
-    "enabled": true,
-    "sync_player_metadata": true,
-    "verify_server_response": true,
-    "reject_invalid_response": true
-},
-
-"status": "ACTIVE"
-
-}
 
 "rank_support": {
 "enabled": true,
 "mode": "ROOM_METADATA",
 
 "supported_tiers": [
-    "WARRIOR",
-    "ELITE",
-    "MASTER",
-    "GRANDMASTER",
-    "EPIC",
-    "LEGEND",
-    "MYTHIC",
-    "MYTHICAL_HONOR",
-    "MYTHICAL_GLORY",
-    "MYTHICAL_IMMORTAL"
+  "WARRIOR",
+  "ELITE",
+  "MASTER",
+  "GRANDMASTER",
+  "EPIC",
+  "LEGEND",
+  "MYTHIC",
+  "MYTHICAL_HONOR",
+  "MYTHICAL_GLORY",
+  "MYTHICAL_IMMORTAL"
 ],
 
 "automatic_rank_detection": true,
 "manual_rank_selection": true,
 
 "rank_data": {
-    "enabled": true,
-    "display_rank": true,
-    "display_stars": true,
-    "display_points": true,
-    "display_tier": true,
-    "display_level": true,
-    "high_rank_support": true
+  "enabled": true,
+  "display_rank": true,
+  "display_stars": true,
+  "display_points": true,
+  "display_tier": true,
+  "display_level": true,
+  "high_rank_support": true
 },
 
 "rank_verification": {
-    "enabled": true,
-    "verify_rank_format": true,
-    "verify_supported_tier": true,
-    "verify_room_metadata": true,
-    "verify_server_response": true,
-    "reject_invalid_rank": true
+  "enabled": true,
+  "verify_rank_format": true,
+  "verify_supported_tier": true,
+  "verify_room_metadata": true,
+  "verify_server_response": true,
+  "reject_invalid_rank": true
 },
 
 "official_rank": {
-    "read_enabled": true,
-    "modify_enabled": true,
-    "require_official_api": true,
-    "prevent_fake_rank_data": true
+  "read_enabled": true,
+  "modify_enabled": true,
+  "require_official_api": true,
+  "prevent_fake_rank_data": true
 },
 
 "room_compatibility": {
-    "enabled": true,
-    "rank_based_room": true,
-    "rank_metadata_sync": true,
-    "high_rank_room_support": true,
-    "rank_mismatch_detection": true
+  "enabled": true,
+  "rank_based_room": true,
+  "rank_metadata_sync": true,
+  "high_rank_room_support": true,
+  "rank_mismatch_detection": true
 },
 
 "server_sync": {
-    "enabled": true,
-    "automatic_sync": true,
-    "sync_on_room_create": true,
-    "sync_on_room_join": true,
-    "verify_sync_response": true
-},
-
-"status": "ACTIVE"
-
+  "enabled": true,
+  "automatic_sync": true,
+  "sync_on_room_create": true,
+  "sync_on_room_join": true,
+  "verify_sync_response": true
 }
+
+},
 
 "game_launcher": {
-    "enabled": true,
-    "status": "active",
-    "package": "com.mobile.legends",
-
-    "launch_enabled": true,
-    "automatic_game_injection": true,
-
-    "server_connection": {
-        "enabled": true,
-        "auto_connect": true,
-        "connect_before_launch": true,
-        "reconnect_on_failure": true,
-        "connection_timeout": 30000,
-        "retry_enabled": true,
-        "max_retries": 3,
-        "retry_interval": 5000
-    },
-
-    "launch_monitor": {
-        "enabled": true,
-        "detect_game_start": true,
-        "detect_game_running": true,
-        "monitor_package": "com.mobile.legends"
-    },
-
-"connection_status": {
 "enabled": true,
-"show_connecting": true,
-"show_connected": true,
-"show_disconnected": true,
-"verify_server_response": true,
+"status": "active",
+"package": "com.mobile.legends",
+"launch_enabled": true,
 
-"connection_states": {
-    "connecting": "CONNECTING",
-    "connected": "CONNECTED",
-    "disconnected": "DISCONNECTED",
-    "failed": "CONNECTION_FAILED",
-    "verified": "SERVER_VERIFIED"
+"automatic_game_injection": true,
+
+"server_connection": {
+  "enabled": true,
+  "auto_connect": true,
+  "connect_before_launch": true,
+  "reconnect_on_failure": true,
+  "connection_timeout": 30000,
+  "retry_enabled": true,
+  "max_retries": 3,
+  "retry_interval": 5000
 },
 
-"verification": {
-    "require_server_response": true,
-    "require_valid_status": true,
-    "reject_empty_response": true,
-    "reject_invalid_response": true
-}
+"launch_monitor": {
+  "enabled": true,
+  "detect_game_start": true,
+  "detect_game_running": true,
+  "monitor_package": "com.mobile.legends"
+},
 
+"connection_status": {
+  "enabled": true,
+  "show_connecting": true,
+  "show_connected": true,
+  "show_disconnected": true,
+  "verify_server_response": true
 },
 
 "server_security": {
-"verify_server": true,
-"verify_ssl": true,
-"verify_response": true,
-"allow_unknown_server": false,
-"require_https": true,
-"verify_content_type": true,
-"reject_untrusted_response": true
+  "verify_server": true,
+  "verify_ssl": true,
+  "verify_response": true,
+  "allow_unknown_server": false,
+  "require_https": true,
+  "verify_content_type": true,
+  "reject_untrusted_response": true
 },
 
 "failure_handling": {
-"enabled": true,
-"launch_game_if_server_offline": true,
-"show_error_message": true,
-"preserve_game_session": true,
+  "enabled": true,
+  "launch_game_if_server_offline": true,
+  "show_error_message": true,
+  "preserve_game_session": true,
 
-"recovery": {
+  "recovery": {
     "automatic_retry": true,
     "maximum_retries": 3,
     "retry_delay_seconds": 3,
     "automatic_reconnect": true,
     "preserve_local_data": true
+  }
 }
 
+},
+
+"performance": {
+"enabled": true,
+"status": "active",
+"lightweight_mode": true,
+"background_workers": 1,
+"automatic_cleanup": true,
+"cache_enabled": true,
+"cache_expiration_seconds": 120,
+"request_timeout_seconds": 15,
+"avoid_duplicate_requests": true,
+"automatic_retry": true,
+"retry_delay_seconds": 3,
+"limit_background_requests": true,
+"release_unused_memory": true,
+"network_diagnostics": true,
+"gameplay_network_modification": false
+},
+
+"security": {
+"enabled": true,
+"verify_server": true,
+"verify_package": true,
+"reject_invalid_json": true,
+"reject_unknown_schema": true,
+"never_fake_active": true,
+"never_store_github_token_in_apk": true
+},
+
+"response": {
+"require_http_200": true,
+"require_valid_json": true,
+"require_active_status": true,
+"never_fake_active": true,
+"connection_status": "SERVER_VERIFIED",
+"simulation_status": "LOCAL_ONLY"
+}
 }
