@@ -1,7 +1,7 @@
 {
 "schema_version": 4,
 "project": "TOOL VIP ROOM WANGI",
-"version": "5.0.0",
+"version": "5.1.0",
 "status": "active",
 "platform": "ANDROID",
 "protocol": "HTTPS",
@@ -113,12 +113,20 @@
 "automatic_slot_creation": true,
 "automatic_name_generation": true,
 "automatic_team_assignment": true,
-
 "difficulty_profiles": [
-  "NORMAL",
-  "ADVANCED",
-  "EXPERT"
+"NORMAL",
+"ADVANCED",
+"EXPERT"
 ],
+
+"ai": {
+  "enabled": true,
+  "decision_engine": "EnemyBotEngine",
+  "team_coordination": true,
+  "target_selection": true,
+  "role_based_behavior": true,
+  "health_management": true
+},
 
 "bots": [
   {
