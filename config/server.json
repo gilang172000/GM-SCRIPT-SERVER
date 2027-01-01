@@ -1,7 +1,7 @@
 {
 "schema_version": 4,
 "project": "TOOL VIP ROOM WANGI",
-"version": "5.1.0",
+"version": "5.3.0",
 "status": "active",
 "platform": "ANDROID",
 "protocol": "HTTPS",
@@ -80,7 +80,7 @@
 "enabled": true,
 "status": "active",
 "schema_version": 1,
-"synchronization": false,
+"synchronization": true,
 "team_size": 5,
 
 "team_a": {
@@ -97,7 +97,53 @@
   "name": "ENEMY TEAM",
   "type": "SIMULATED_BOTS",
   "maximum_players": 5,
-  "data": []
+  "data": [
+    {
+      "id": "BOT_01",
+      "name": "Enemy Tank",
+      "role": "TANK",
+      "difficulty": "EXPERT",
+      "is_bot": true,
+      "slot": 1,
+      "status": "simulation_ready"
+    },
+    {
+      "id": "BOT_02",
+      "name": "Enemy Fighter",
+      "role": "FIGHTER",
+      "difficulty": "EXPERT",
+      "is_bot": true,
+      "slot": 2,
+      "status": "simulation_ready"
+    },
+    {
+      "id": "BOT_03",
+      "name": "Enemy Assassin",
+      "role": "ASSASSIN",
+      "difficulty": "EXPERT",
+      "is_bot": true,
+      "slot": 3,
+      "status": "simulation_ready"
+    },
+    {
+      "id": "BOT_04",
+      "name": "Enemy Mage",
+      "role": "MAGE",
+      "difficulty": "EXPERT",
+      "is_bot": true,
+      "slot": 4,
+      "status": "simulation_ready"
+    },
+    {
+      "id": "BOT_05",
+      "name": "Enemy Marksman",
+      "role": "MARKSMAN",
+      "difficulty": "EXPERT",
+      "is_bot": true,
+      "slot": 5,
+      "status": "simulation_ready"
+    }
+  ]
 },
 
 "data": []
@@ -109,15 +155,44 @@
 "status": "simulation_enabled",
 "provider": "LOCAL_ENGINE",
 "mode": "ROOM_SIMULATION",
+
 "maximum_bots": 5,
+"required_bot_count": 5,
+"minimum_bot_count": 5,
+
 "automatic_slot_creation": true,
-"automatic_name_generation": true,
+"automatic_name_generation": false,
 "automatic_team_assignment": true,
+"auto_fill_empty_slots": true,
+"replace_inactive_bot_slots": true,
+"prevent_duplicate_bot_ids": true,
+"prevent_duplicate_slots": true,
+
 "difficulty_profiles": [
-"NORMAL",
-"ADVANCED",
-"EXPERT"
+  "NORMAL",
+  "ADVANCED",
+  "EXPERT"
 ],
+
+"default_difficulty": "EXPERT",
+
+"team": {
+  "team_id": "ENEMY_TEAM",
+  "team_size": 5,
+  "maximum_players": 5,
+  "slot_start": 1,
+  "slot_end": 5
+},
+
+"synchronization": {
+  "enabled": true,
+  "sync_with_room_manager": true,
+  "sync_with_team_engine": true,
+  "sync_with_server_config": true,
+  "refresh_interval_seconds": 2,
+  "remove_duplicate_entries": true,
+  "validate_bot_count": true
+},
 
 "ai": {
   "enabled": true,
@@ -125,7 +200,21 @@
   "team_coordination": true,
   "target_selection": true,
   "role_based_behavior": true,
-  "health_management": true
+  "health_management": true,
+  "movement_simulation": true,
+  "skill_simulation": true,
+  "team_assistance": true,
+  "difficulty_scaling": true
+},
+
+"validation": {
+  "enabled": true,
+  "require_unique_id": true,
+  "require_valid_role": true,
+  "require_valid_slot": true,
+  "require_enemy_team": true,
+  "maximum_count_enforced": true,
+  "reject_invalid_bot": true
 },
 
 "bots": [
@@ -133,43 +222,67 @@
     "id": "BOT_01",
     "name": "Enemy Tank",
     "role": "TANK",
-    "difficulty": "EXPERT"
+    "difficulty": "EXPERT",
+    "slot": 1,
+    "is_bot": true
   },
   {
     "id": "BOT_02",
     "name": "Enemy Fighter",
     "role": "FIGHTER",
-    "difficulty": "EXPERT"
+    "difficulty": "EXPERT",
+    "slot": 2,
+    "is_bot": true
   },
   {
     "id": "BOT_03",
     "name": "Enemy Assassin",
     "role": "ASSASSIN",
-    "difficulty": "EXPERT"
+    "difficulty": "EXPERT",
+    "slot": 3,
+    "is_bot": true
   },
   {
     "id": "BOT_04",
     "name": "Enemy Mage",
     "role": "MAGE",
-    "difficulty": "EXPERT"
+    "difficulty": "EXPERT",
+    "slot": 4,
+    "is_bot": true
   },
   {
     "id": "BOT_05",
     "name": "Enemy Marksman",
     "role": "MARKSMAN",
-    "difficulty": "EXPERT"
+    "difficulty": "EXPERT",
+    "slot": 5,
+    "is_bot": true
   }
 ]
 
 },
 
 "player_detection": {
-"enabled": false,
-"provider": "NONE",
-"status": "unavailable",
-"automatic_detection": false,
-"detect_all_players": false,
-"fake_player_data": false
+"enabled": true,
+"provider": "LOCAL_ROOM_ENGINE",
+"status": "active",
+"automatic_detection": true,
+"detect_all_players": true,
+"detect_room_members": true,
+"detect_team_members": true,
+"detect_enemy_bots": true,
+"detect_bot_slots": true,
+"include_player_id": true,
+"include_player_name": true,
+"include_team_id": true,
+"include_slot_id": true,
+"sync_with_room_manager": true,
+"sync_with_team_engine": true,
+"refresh_interval_seconds": 2,
+"fake_player_data": false,
+"allow_unknown_players": false,
+"require_valid_player_id": true,
+"require_unique_player_id": true
 },
 
 "game_launcher": {
