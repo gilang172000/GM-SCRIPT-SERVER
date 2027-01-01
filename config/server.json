@@ -1,132 +1,203 @@
 {
-  "schema_version": 4,
-  "project": "TOOL VIP ROOM WANGI",
-  "version": "4.0.0",
-  "status": "active",
-  "platform": "ANDROID",
-  "protocol": "HTTPS",
+"schema_version": 4,
+"project": "TOOL VIP ROOM WANGI",
+"version": "5.0.0",
+"status": "active",
+"platform": "ANDROID",
+"protocol": "HTTPS",
 
-  "github": {
-    "enabled": true,
-    "provider": "GITHUB",
-    "repository": "gilang172000/GM-SCRIPT-SERVER",
-    "branch": "main",
-    "config_path": "config/server.json",
-    "raw_enabled": true,
-    "api_enabled": false,
-    "auto_check": true,
-    "check_interval_seconds": 60
+"github": {
+"enabled": true,
+"provider": "GITHUB",
+"repository": "gilang172000/GM-SCRIPT-SERVER",
+"branch": "main",
+"config_path": "config/server.json",
+"raw_enabled": true,
+"api_enabled": false,
+"auto_check": true,
+"check_interval_seconds": 60
+},
+
+"application": {
+"package": "com.gm.viproom",
+"minimum_version": "1.0.0",
+"target_package": "com.mobile.legends"
+},
+
+"server": {
+"enabled": true,
+"status": "active",
+"maintenance": false,
+"verify_response": true,
+"timeout_seconds": 15,
+"retry_count": 3
+},
+
+"protection": {
+"enabled": true,
+"status": "active",
+"verify_package": true,
+"verify_server_response": true,
+"reject_invalid_configuration": true
+},
+
+"rooms": {
+"enabled": true,
+"status": "active",
+"schema_version": 1,
+"storage": "LOCAL",
+"allow_create": true,
+"allow_join": true,
+"allow_leave": true,
+"allow_delete": true,
+"max_rooms": 500,
+"max_members": 10,
+"unique_random_id": true,
+"room_id_length": 7,
+"room_history": true,
+"persistent_storage": true,
+"player_name_detection": false,
+"external_mlbb_detection": false,
+"live_synchronization": false,
+"data": []
+},
+
+"room_management": {
+"enabled": true,
+"status": "active",
+"features": {
+"create_random_id": true,
+"enter_room_id": true,
+"copy_room_id": true,
+"room_history": true,
+"room_member_list": true,
+"delete_room": true,
+"join_without_player_name": true
+}
+},
+
+"teams": {
+"enabled": true,
+"status": "active",
+"schema_version": 1,
+"synchronization": false,
+"team_size": 5,
+
+"team_a": {
+  "id": "GM_PRO_TEAM",
+  "name": "GM PRO TEAM",
+  "type": "PLAYER_SLOTS",
+  "maximum_players": 5,
+  "skill_profile": "ADVANCED",
+  "data": []
+},
+
+"team_b": {
+  "id": "ENEMY_TEAM",
+  "name": "ENEMY TEAM",
+  "type": "SIMULATED_BOTS",
+  "maximum_players": 5,
+  "data": []
+},
+
+"data": []
+
+},
+
+"enemy_bots": {
+"enabled": true,
+"status": "simulation_enabled",
+"provider": "LOCAL_ENGINE",
+"mode": "ROOM_SIMULATION",
+"maximum_bots": 5,
+"automatic_slot_creation": true,
+"automatic_name_generation": true,
+"automatic_team_assignment": true,
+
+"difficulty_profiles": [
+  "NORMAL",
+  "ADVANCED",
+  "EXPERT"
+],
+
+"bots": [
+  {
+    "id": "BOT_01",
+    "name": "Enemy Tank",
+    "role": "TANK",
+    "difficulty": "EXPERT"
   },
-
-  "application": {
-    "package": "com.gm.viproom",
-    "minimum_version": "1.0.0",
-    "target_package": "com.mobile.legends"
+  {
+    "id": "BOT_02",
+    "name": "Enemy Fighter",
+    "role": "FIGHTER",
+    "difficulty": "EXPERT"
   },
-
-  "server": {
-    "enabled": true,
-    "status": "active",
-    "maintenance": false,
-    "verify_response": true,
-    "timeout_seconds": 15,
-    "retry_count": 3
+  {
+    "id": "BOT_03",
+    "name": "Enemy Assassin",
+    "role": "ASSASSIN",
+    "difficulty": "EXPERT"
   },
-
-  "protection": {
-    "enabled": true,
-    "status": "active",
-    "verify_package": true,
-    "verify_server_response": true,
-    "reject_invalid_configuration": true
+  {
+    "id": "BOT_04",
+    "name": "Enemy Mage",
+    "role": "MAGE",
+    "difficulty": "EXPERT"
   },
-
-  "rooms": {
-    "enabled": true,
-    "status": "active",
-    "schema_version": 1,
-    "storage": "LOCAL",
-    "allow_create": true,
-    "allow_join": true,
-    "allow_leave": true,
-    "allow_delete": true,
-    "max_rooms": 500,
-    "max_members": 100,
-    "unique_random_id": true,
-    "room_id_length": 7,
-    "room_history": true,
-    "persistent_storage": true,
-    "player_name_detection": false,
-    "external_mlbb_detection": false,
-    "live_synchronization": false,
-    "data": []
-  },
-
-  "room_management": {
-    "enabled": true,
-    "status": "active",
-    "features": {
-      "create_random_id": true,
-      "enter_room_id": true,
-      "copy_room_id": true,
-      "room_history": true,
-      "room_member_list": true,
-      "delete_room": true,
-      "join_without_player_name": true
-    }
-  },
-
-  "teams": {
-    "enabled": false,
-    "status": "not_configured",
-    "schema_version": 1,
-    "synchronization": false,
-    "data": []
-  },
-
-  "player_detection": {
-    "enabled": false,
-    "provider": "NONE",
-    "status": "unavailable",
-    "automatic_detection": false,
-    "detect_all_players": false,
-    "fake_player_data": false
-  },
-
-  "game_launcher": {
-    "enabled": true,
-    "status": "active",
-    "package": "com.mobile.legends",
-    "launch_enabled": true
-  },
-
-  "performance": {
-    "enabled": true,
-    "status": "active",
-    "lightweight_mode": true,
-    "background_workers": 1,
-    "automatic_cleanup": true,
-    "cache_enabled": true,
-    "cache_expiration_seconds": 120,
-    "request_timeout_seconds": 15,
-    "avoid_duplicate_requests": true,
-    "automatic_retry": true
-  },
-
-  "security": {
-    "enabled": true,
-    "verify_server": true,
-    "verify_package": true,
-    "reject_invalid_json": true,
-    "reject_unknown_schema": true,
-    "never_fake_active": true,
-    "never_store_github_token_in_apk": true
-  },
-
-  "response": {
-    "require_http_200": true,
-    "require_valid_json": true,
-    "require_active_status": true,
-    "never_fake_active": true
+  {
+    "id": "BOT_05",
+    "name": "Enemy Marksman",
+    "role": "MARKSMAN",
+    "difficulty": "EXPERT"
   }
+]
+
+},
+
+"player_detection": {
+"enabled": false,
+"provider": "NONE",
+"status": "unavailable",
+"automatic_detection": false,
+"detect_all_players": false,
+"fake_player_data": false
+},
+
+"game_launcher": {
+"enabled": true,
+"status": "active",
+"package": "com.mobile.legends",
+"launch_enabled": true
+},
+
+"performance": {
+"enabled": true,
+"status": "active",
+"lightweight_mode": true,
+"background_workers": 1,
+"automatic_cleanup": true,
+"cache_enabled": true,
+"cache_expiration_seconds": 120,
+"request_timeout_seconds": 15,
+"avoid_duplicate_requests": true,
+"automatic_retry": true
+},
+
+"security": {
+"enabled": true,
+"verify_server": true,
+"verify_package": true,
+"reject_invalid_json": true,
+"reject_unknown_schema": true,
+"never_fake_active": true,
+"never_store_github_token_in_apk": true
+},
+
+"response": {
+"require_http_200": true,
+"require_valid_json": true,
+"require_active_status": true,
+"never_fake_active": true
+}
 }
