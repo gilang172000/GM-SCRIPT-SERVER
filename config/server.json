@@ -283,99 +283,15 @@
     }
   },
 
-  {
   "player_detection": {
-    "enabled": true,
+    "enabled": false,
     "provider": "OFFICIAL_API_REQUIRED",
-    "status": "backend_required",
-
-    "detection_scope": "EXTERNAL_PLAYER_VERIFICATION",
-
-    "external_mlbb_detection": true,
-    "external_api_integration": true,
-
+    "status": "not_available",
+    "detection_scope": "CONFIGURATION_METADATA",
+    "external_mlbb_detection": false,
     "fake_player_data": false,
-    "allow_unverified_identity": false,
-
-    "backend": {
-      "enabled": true,
-      "provider": "APPWRITE",
-      "database_id": "gm_vip_database",
-      "members_table": "members",
-      "history_table": "history",
-
-      "authentication_required": true,
-      "verify_player_identity": true,
-      "verify_server_id": true,
-      "verify_account_id": true,
-
-      "store_verified_players": true,
-      "store_verification_history": true
-    },
-
-    "official_api": {
-      "enabled": false,
-      "provider": "OFFICIAL_MLBB_API",
-      "endpoint": null,
-      "authentication_required": true,
-      "identity_verification": true,
-      "rank_verification": true,
-      "server_verification": true,
-      "match_status_verification": true
-    },
-
-    "player_identity": {
-      "enabled": true,
-      "account_id_required": true,
-      "server_id_required": true,
-      "unique_identity": true,
-      "prevent_duplicate_players": true,
-      "reject_invalid_identity": true
-    },
-
-    "player_status": {
-      "online_detection": false,
-      "offline_detection": false,
-      "match_detection": false,
-      "room_membership_detection": true,
-      "verification_source": "APPWRITE_ROOM_DATABASE"
-    },
-
-    "rank_detection": {
-      "enabled": false,
-      "automatic_detection": false,
-      "official_api_required": true,
-      "fake_rank_data": false
-    },
-
-    "synchronization": {
-      "enabled": true,
-      "provider": "APPWRITE",
-      "automatic_sync": true,
-      "refresh_interval_seconds": 60,
-      "prevent_duplicate_sync": true,
-      "preserve_existing_data": true
-    },
-
-    "security": {
-      "verify_identity": true,
-      "reject_unverified_players": true,
-      "reject_fake_responses": true,
-      "require_https": true,
-      "never_fake_connected": true,
-      "never_modify_game_process": true,
-      "never_inject_game_memory": true
-    },
-
-    "response": {
-      "identity_status": "PENDING_VERIFICATION",
-      "external_detection_status": "NOT_AVAILABLE",
-      "official_api_status": "NOT_CONFIGURED",
-      "rank_status": "NOT_VERIFIED",
-      "match_status": "NOT_AVAILABLE"
-    }
-  }
-}
+    "allow_unverified_identity": false
+  },
 
   "room_integration": {
     "enabled": true,
@@ -531,7 +447,7 @@
     "package": "com.mobile.legends",
     "launch_enabled": true,
 
-    "automatic_game_injection": true,
+    "automatic_game_injection": false,
 
     "server_connection": {
       "enabled": true,
