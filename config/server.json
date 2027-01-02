@@ -1,10 +1,17 @@
 {
 "schema_version": 4,
 "project": "TOOL VIP ROOM WANGI",
-"version": "5.4.0",
+"version": "5.4.1",
 "status": "active",
 "platform": "ANDROID",
 "protocol": "HTTPS",
+
+"application": {
+"name": "TOOL VIP ROOM WANGI",
+"package": "com.gm.viproom",
+"minimum_version": "1.0.0",
+"target_package": "com.mobile.legends"
+},
 
 "github": {
 "enabled": true,
@@ -12,9 +19,15 @@
 "repository": "gilang172000/GM-SCRIPT-SERVER",
 "branch": "main",
 "config_path": "config/server.json",
+"raw_enabled": true,
+"api_enabled": false,
 "raw_url": "https://raw.githubusercontent.com/gilang172000/GM-SCRIPT-SERVER/main/config/server.json",
+"auto_check": true,
 "check_interval_seconds": 60,
-"verify_ssl": true
+"require_http_200": true,
+"verify_ssl": true,
+"cache_enabled": true,
+"cache_expiration_seconds": 120
 },
 
 "appwrite": {
@@ -23,11 +36,228 @@
 "endpoint": "https://sgp.cloud.appwrite.io/v1",
 "project_id": "6b37c172003778d6756f",
 "database_id": "gm_vip_database",
-"rooms_table_id": "rooms",
-"members_table_id": "members",
-"history_table_id": "history",
-"parties_table_id": "parties",
-"authentication_required": true
+"tables": {
+"rooms": "rooms",
+"members": "members",
+"history": "history",
+"parties": "parties"
+},
+"protocol": "HTTPS",
+"verify_ssl": true,
+"connect_timeout_seconds": 15,
+"read_timeout_seconds": 15,
+"authentication": {
+"enabled": true,
+"provider": "APPWRITE_ACCOUNT",
+"anonymous_session": true,
+"authentication_required_for_write": true,
+"session_persistence": true,
+"session_validation": true
+},
+"permissions": {
+"owner_read": true,
+"owner_update": true,
+"owner_delete": true,
+"member_read": true,
+"public_read_allowed": false,
+"public_write_allowed": false,
+"server_side_validation": true
+},
+"security": {
+"api_secret_in_apk": false,
+"github_token_in_apk": false,
+"backend_function_required_for_privileged_operations": true,
+"verify_ssl": true
+},
+"monitoring": {
+"auto_check": true,
+"check_interval_seconds": 60,
+"verify_real_response": true,
+"detect_connection_loss": true,
+"automatic_reconnection": true
+}
+},
+
+"server": {
+"enabled": true,
+"name": "GM VIP REMOTE CONFIG SERVER",
+"status": "active",
+"maintenance": false,
+"provider": "GITHUB_RAW",
+"connection_protocol": "HTTPS",
+"verify_response": true,
+"timeout_seconds": 15,
+"retry_count": 3,
+"retry_delay_seconds": 3,
+"connection_validation": true,
+"require_real_response": true,
+"automatic_reconnection": true,
+"dynamic_backend": true
+},
+
+"protection": {
+"enabled": true,
+"status": "active",
+"verify_package": true,
+"verify_server_response": true,
+"reject_invalid_configuration": true,
+"prevent_duplicate_requests": true,
+"configuration_integrity": true,
+"require_https": true,
+"reject_unknown_schema": true,
+"never_fake_active": true,
+"never_store_github_token_in_apk": true,
+"never_store_appwrite_secret_in_apk": true
+},
+
+"rooms": {
+"enabled": true,
+"status": "backend_required",
+"schema_version": 1,
+"storage": "APPWRITE",
+"provider": "APPWRITE_DATABASE",
+"mode": "REMOTE_DATABASE",
+"backend_required": true,
+"allow_create": true,
+"allow_join": true,
+"allow_leave": true,
+"allow_delete": true,
+"max_rooms": 500,
+"max_members": 10,
+"unique_random_id": true,
+"room_id_prefix": "VIP-",
+"room_id_length": 8,
+"room_history": true,
+"persistent_storage": true,
+"live_synchronization": true,
+"real_mlbb_room": false,
+"official_game_api_required": true,
+"data": []
+},
+
+"room_management": {
+"enabled": true,
+"status": "backend_required",
+"provider": "APPWRITE",
+"features": {
+"create_random_id": true,
+"enter_room_id": true,
+"copy_room_id": true,
+"room_history": true,
+"room_member_list": true,
+"delete_room": true,
+"join_without_player_name": false
+},
+"validation": {
+"validate_room_id": true,
+"validate_member_limit": true,
+"prevent_duplicate_members": true,
+"validate_room_status": true,
+"validate_owner": true,
+"validate_database_response": true
+},
+"synchronization": {
+"enabled": true,
+"automatic_sync": true,
+"refresh_interval_seconds": 60,
+"prevent_duplicate_sync": true,
+"preserve_existing_data": true
+}
+},
+
+"teams": {
+"enabled": true,
+"status": "configuration_only",
+"schema_version": 1,
+"provider": "APPWRITE",
+"mode": "TEAM_PROFILE_CONFIGURATION",
+"synchronization": true,
+"team_size": 5,
+"team_a": {
+"id": "GM_PRO_TEAM",
+"name": "GM PRO TEAM",
+"type": "PLAYER_PROFILE_CONFIGURATION",
+"maximum_players": 5,
+"data": []
+},
+"team_b": {
+"id": "ENEMY_TEAM",
+"name": "ENEMY TEAM",
+"type": "BOT_PROFILE_CONFIGURATION",
+"maximum_players": 5,
+"data": [
+{
+"bot_id": "BOT_01",
+"name": "Enemy Tank",
+"role": "TANK",
+"difficulty": "EXPERT",
+"is_bot": true,
+"slot": 1,
+"enabled": true
+},
+{
+"bot_id": "BOT_02",
+"name": "Enemy Fighter",
+"role": "FIGHTER",
+"difficulty": "EXPERT",
+"is_bot": true,
+"slot": 2,
+"enabled": true
+},
+{
+"bot_id": "BOT_03",
+"name": "Enemy Assassin",
+"role": "ASSASSIN",
+"difficulty": "EXPERT",
+"is_bot": true,
+"slot": 3,
+"enabled": true
+},
+{
+"bot_id": "BOT_04",
+"name": "Enemy Mage",
+"role": "MAGE",
+"difficulty": "EXPERT",
+"is_bot": true,
+"slot": 4,
+"enabled": true
+},
+{
+"bot_id": "BOT_05",
+"name": "Enemy Marksman",
+"role": "MARKSMAN",
+"difficulty": "EXPERT",
+"is_bot": true,
+"slot": 5,
+"enabled": true
+}
+]
+}
+},
+
+"enemy_bots": {
+"enabled": true,
+"provider": "CONFIGURATION_ONLY",
+"mode": "BOT_PROFILE_DATA",
+"maximum_bots": 5,
+"minimum_bot_count": 0,
+"required_bot_count": 0,
+"automatic_slot_creation": true,
+"automatic_team_assignment": true,
+"prevent_duplicate_bot_ids": true,
+"prevent_duplicate_slots": true,
+"default_difficulty": "EXPERT",
+"real_game_integration": false,
+"in_game_control": false,
+"profile_data_only": true,
+"validation": {
+"enabled": true,
+"validate_bot_id": true,
+"validate_bot_slot": true,
+"validate_team_id": true,
+"validate_unique_identity": true,
+"reject_duplicate_bot": true
+}
 },
 
 "player_detection": {
@@ -36,8 +266,291 @@
 "status": "backend_required",
 "detection_scope": "EXTERNAL_PLAYER_VERIFICATION",
 "external_mlbb_detection": false,
-"external_api_integration": true,
+"external_api_integration": false,
 "fake_player_data": false,
-"allow_unverified_identity": false
+"allow_unverified_identity": false,
+"backend": {
+"enabled": true,
+"provider": "APPWRITE",
+"database_id": "gm_vip_database",
+"members_table": "members",
+"history_table": "history",
+"authentication_required": true,
+"verify_player_identity": true,
+"verify_server_id": true,
+"verify_account_id": true,
+"store_verified_players": true,
+"store_verification_history": true
+},
+"official_api": {
+"enabled": false,
+"provider": "OFFICIAL_MLBB_API",
+"endpoint": null,
+"authentication_required": true,
+"identity_verification": true,
+"rank_verification": true,
+"server_verification": true,
+"match_status_verification": true
+},
+"player_identity": {
+"enabled": true,
+"account_id_required": true,
+"server_id_required": true,
+"unique_identity": true,
+"prevent_duplicate_players": true,
+"reject_invalid_identity": true
+},
+"player_status": {
+"online_detection": false,
+"offline_detection": false,
+"match_detection": false,
+"room_membership_detection": true,
+"verification_source": "APPWRITE_ROOM_DATABASE"
+},
+"rank_detection": {
+"enabled": false,
+"automatic_detection": false,
+"official_api_required": true,
+"fake_rank_data": false
+},
+"synchronization": {
+"enabled": true,
+"provider": "APPWRITE",
+"automatic_sync": true,
+"refresh_interval_seconds": 60,
+"prevent_duplicate_sync": true,
+"preserve_existing_data": true
+},
+"security": {
+"verify_identity": true,
+"reject_unverified_players": true,
+"reject_fake_responses": true,
+"require_https": true,
+"never_fake_connected": true,
+"never_modify_game_process": true,
+"never_inject_game_memory": true
+},
+"response": {
+"identity_status": "PENDING_VERIFICATION",
+"external_detection_status": "NOT_AVAILABLE",
+"official_api_status": "NOT_CONFIGURED",
+"rank_status": "NOT_VERIFIED",
+"match_status": "NOT_AVAILABLE"
+}
+},
+
+"room_integration": {
+"enabled": true,
+"status": "backend_required",
+"provider": "APPWRITE",
+"sync_with_room_manager": true,
+"automatic_room_sync": true,
+"automatic_team_sync": true,
+"detect_room_changes": true,
+"detect_player_changes": false,
+"room_sync": {
+"enabled": true,
+"sync_room_id": true,
+"sync_room_status": true,
+"sync_room_capacity": true,
+"sync_room_members": true,
+"sync_room_metadata": true,
+"validate_room_data": true
+},
+"team_sync": {
+"enabled": true,
+"sync_team_a": true,
+"sync_team_b": true,
+"sync_team_metadata": true,
+"preserve_team_separation": true
+},
+"player_sync": {
+"enabled": false,
+"official_api_required": true
+},
+"monitoring": {
+"enabled": true,
+"refresh_interval_seconds": 60,
+"automatic_refresh": true,
+"detect_sync_failure": true,
+"detect_connection_loss": true
+},
+"recovery": {
+"enabled": true,
+"automatic_reconnect": true,
+"automatic_resync": true,
+"preserve_existing_room_data": true,
+"prevent_duplicate_sync": true
+}
+},
+
+"party_modes": {
+"enabled": true,
+"version": "1.0.0",
+"provider": "APPWRITE",
+"modes": {
+"SOLO": {
+"enabled": true,
+"minimum_players": 1,
+"maximum_players": 1,
+"team_slots": 1
+},
+"DUO": {
+"enabled": true,
+"minimum_players": 2,
+"maximum_players": 2,
+"team_slots": 2
+},
+"TRIO": {
+"enabled": true,
+"minimum_players": 3,
+"maximum_players": 3,
+"team_slots": 3
+},
+"PARTY": {
+"enabled": true,
+"minimum_players": 1,
+"maximum_players": 5,
+"team_slots": 5
+}
+},
+"validation": {
+"enabled": true,
+"prevent_duplicate_players": true,
+"validate_player_count": true,
+"validate_team_slots": true,
+"reject_invalid_mode": true
+},
+"synchronization": {
+"enabled": true,
+"automatic_sync": true,
+"refresh_interval_seconds": 60,
+"backend_required": true
+}
+},
+
+"rank_support": {
+"enabled": true,
+"mode": "UNVERIFIED_METADATA",
+"supported_tiers": [
+"WARRIOR",
+"ELITE",
+"MASTER",
+"GRANDMASTER",
+"EPIC",
+"LEGEND",
+"MYTHIC",
+"MYTHICAL_HONOR",
+"MYTHICAL_GLORY",
+"MYTHICAL_IMMORTAL"
+],
+"automatic_rank_detection": false,
+"manual_rank_selection": true,
+"rank_data": {
+"enabled": true,
+"display_rank": true,
+"display_stars": true,
+"display_points": true,
+"display_tier": true,
+"display_level": true
+},
+"rank_verification": {
+"enabled": true,
+"verify_rank_format": true,
+"verify_supported_tier": true,
+"official_verification": false,
+"require_official_api": true,
+"prevent_fake_rank_data": true
+},
+"official_rank": {
+"read_enabled": false,
+"modify_enabled": false,
+"require_official_api": true
+}
+},
+
+"game_launcher": {
+"enabled": true,
+"status": "active",
+"package": "com.mobile.legends",
+"launch_enabled": true,
+"automatic_game_injection": false,
+"server_connection": {
+"enabled": true,
+"auto_connect": true,
+"connect_before_launch": true,
+"reconnect_on_failure": true,
+"connection_timeout": 15000,
+"retry_enabled": true,
+"max_retries": 3,
+"retry_interval": 3000
+},
+"launch_monitor": {
+"enabled": true,
+"detect_game_start": true,
+"detect_game_running": true,
+"monitor_package": "com.mobile.legends"
+},
+"connection_status": {
+"enabled": true,
+"show_connecting": true,
+"show_connected": true,
+"show_disconnected": true,
+"verify_server_response": true
+},
+"failure_handling": {
+"enabled": true,
+"launch_game_if_server_offline": true,
+"show_error_message": true,
+"preserve_game_session": true,
+"automatic_retry": true,
+"maximum_retries": 3,
+"retry_delay_seconds": 3
+}
+},
+
+"performance": {
+"enabled": true,
+"status": "active",
+"lightweight_mode": true,
+"background_workers": 1,
+"automatic_cleanup": true,
+"cache_enabled": true,
+"cache_expiration_seconds": 120,
+"request_timeout_seconds": 15,
+"avoid_duplicate_requests": true,
+"automatic_retry": true,
+"retry_delay_seconds": 3,
+"limit_background_requests": true,
+"release_unused_memory": true,
+"network_diagnostics": true
+},
+
+"security": {
+"enabled": true,
+"verify_server": true,
+"verify_package": true,
+"reject_invalid_json": true,
+"reject_unknown_schema": true,
+"never_fake_active": true,
+"never_store_github_token_in_apk": true,
+"never_store_appwrite_secret_in_apk": true,
+"game_injection_enabled": false,
+"configuration_source_verification": true,
+"require_https": true
+},
+
+"response": {
+"require_http_200": true,
+"require_valid_json": true,
+"require_active_status": true,
+"never_fake_active": true,
+"github_status": "PENDING_VERIFICATION",
+"appwrite_status": "PENDING_VERIFICATION",
+"configuration_status": "PENDING_VERIFICATION",
+"room_status": "BACKEND_REQUIRED",
+"mlbb_connection_status": "NOT_VERIFIED",
+"injection_status": "NOT_AVAILABLE",
+"bot_status": "PROFILE_CONFIGURATION_ONLY"
 }
 }
