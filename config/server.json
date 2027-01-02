@@ -27,13 +27,7 @@
 "require_http_200": true,
 "verify_ssl": true,
 "cache_enabled": false,
-"cache_expiration_seconds": 120,
-"integrity": {
-"enabled": true,
-"require_sha256": true,
-"expected_sha256": "",
-"reject_mismatch": true
-}
+"cache_expiration_seconds": 120
 },
 
 "appwrite": {
@@ -43,17 +37,11 @@
 "project_id": "6b37c172003778d6756f",
 "database_id": "gm_vip_database",
 
-"database_api": {
-  "type": "TABLESDB",
-  "resource_type": "TABLES",
-  "use_tables_api": true,
-  "use_legacy_collections_api": false,
-  "tables": {
-    "rooms": "rooms",
-    "members": "members",
-    "history": "history",
-    "parties": "parties"
-  }
+"tables": {
+  "rooms": "rooms",
+  "members": "members",
+  "history": "history",
+  "parties": "parties"
 },
 
 "protocol": "HTTPS",
@@ -67,11 +55,7 @@
   "anonymous_session": true,
   "authentication_required_for_write": true,
   "session_persistence": true,
-  "session_validation": true,
-  "auto_create_session": true,
-  "auto_restore_session": true,
-  "reject_expired_session": true,
-  "never_fake_authenticated": true
+  "session_validation": true
 },
 
 "permissions": {
@@ -81,49 +65,14 @@
   "member_read": true,
   "public_read_allowed": false,
   "public_write_allowed": false,
-  "server_side_validation": true,
-  "enforce_document_permissions": true,
-  "enforce_user_identity": true
-},
-
-"api": {
-  "health_check": {
-    "enabled": true,
-    "method": "GET",
-    "path": "/health",
-    "require_http_200": true,
-    "verify_response_body": true
-  },
-  "database": {
-    "enabled": true,
-    "require_authentication": true,
-    "validate_response": true,
-    "validate_document_id": true,
-    "validate_attributes": true,
-    "reject_invalid_response": true
-  },
-  "functions": {
-    "enabled": true,
-    "provider": "APPWRITE_FUNCTIONS",
-    "authentication_required": true,
-    "server_side_validation": true,
-    "privileged_operations": true,
-    "api_secret_in_apk": false,
-    "function_id": "",
-    "execution_mode": "ASYNC",
-    "require_execution_result": true,
-    "verify_function_response": true
-  }
+  "server_side_validation": true
 },
 
 "security": {
   "api_secret_in_apk": false,
   "github_token_in_apk": false,
   "backend_function_required_for_privileged_operations": true,
-  "verify_ssl": true,
-  "require_authenticated_requests": true,
-  "reject_unauthorized_operations": true,
-  "prevent_duplicate_requests": true
+  "verify_ssl": true
 },
 
 "monitoring": {
@@ -131,10 +80,7 @@
   "check_interval_seconds": 60,
   "verify_real_response": true,
   "detect_connection_loss": true,
-  "automatic_reconnection": true,
-  "verify_session": true,
-  "verify_database_access": true,
-  "record_connection_errors": true
+  "automatic_reconnection": true
 }
 
 },
@@ -153,9 +99,7 @@
 "connection_validation": true,
 "require_real_response": true,
 "automatic_reconnection": true,
-"dynamic_backend": true,
-"health_monitoring": true,
-"server_time_validation": true
+"dynamic_backend": true
 },
 
 "protection": {
@@ -170,9 +114,7 @@
 "reject_unknown_schema": true,
 "never_fake_active": true,
 "never_store_github_token_in_apk": true,
-"never_store_appwrite_secret_in_apk": true,
-"reject_unauthorized_requests": true,
-"validate_user_session": true
+"never_store_appwrite_secret_in_apk": true
 },
 
 "rooms": {
@@ -221,9 +163,7 @@
   "prevent_duplicate_members": true,
   "validate_room_status": true,
   "validate_owner": true,
-  "validate_database_response": true,
-  "validate_authenticated_user": true,
-  "validate_unique_document": true
+  "validate_database_response": true
 },
 
 "synchronization": {
@@ -231,8 +171,7 @@
   "automatic_sync": true,
   "refresh_interval_seconds": 60,
   "prevent_duplicate_sync": true,
-  "preserve_existing_data": true,
-  "sync_after_mutation": true
+  "preserve_existing_data": true
 }
 
 },
@@ -259,6 +198,7 @@
   "name": "ENEMY TEAM",
   "type": "BOT_PROFILE_CONFIGURATION",
   "maximum_players": 5,
+
   "data": [
     {
       "bot_id": "BOT_01",
@@ -342,7 +282,7 @@
 "provider": "OFFICIAL_API_REQUIRED",
 "status": "backend_required",
 "detection_scope": "EXTERNAL_PLAYER_VERIFICATION",
-"external_mlbb_detection": true,
+"external_mlbb_detection": false,
 "external_api_integration": false,
 "fake_player_data": false,
 "allow_unverified_identity": false,
@@ -393,7 +333,7 @@
   "enabled": true,
   "automatic_detection": false,
   "official_api_required": true,
-  "fake_rank_data": false
+  "fake_rank_data": true
 },
 
 "synchronization": {
@@ -576,7 +516,7 @@
 "status": "active",
 "package": "com.mobile.legends",
 "launch_enabled": true,
-"automatic_game_injection": true,
+"automatic_game_injection": false,
 
 "server_connection": {
   "enabled": true,
@@ -644,10 +584,7 @@
 "never_store_appwrite_secret_in_apk": true,
 "game_injection_enabled": false,
 "configuration_source_verification": true,
-"require_https": true,
-"require_authenticated_database_writes": true,
-"reject_unverified_identity": true,
-"protect_existing_room_data": true
+"require_https": true
 },
 
 "response": {
