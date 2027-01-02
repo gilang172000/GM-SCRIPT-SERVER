@@ -269,8 +269,8 @@
 
     "default_difficulty": "EXPERT",
 
-    "real_game_integration": true,
-    "in_game_control": true,
+    "real_game_integration": false,
+    "in_game_control": false,
     "profile_data_only": true,
 
     "validation": {
@@ -283,15 +283,99 @@
     }
   },
 
+  {
   "player_detection": {
-    "enabled": false,
+    "enabled": true,
     "provider": "OFFICIAL_API_REQUIRED",
-    "status": "not_available",
-    "detection_scope": "CONFIGURATION_METADATA",
-    "external_mlbb_detection": false,
+    "status": "backend_required",
+
+    "detection_scope": "EXTERNAL_PLAYER_VERIFICATION",
+
+    "external_mlbb_detection": true,
+    "external_api_integration": true,
+
     "fake_player_data": false,
-    "allow_unverified_identity": false
-  },
+    "allow_unverified_identity": false,
+
+    "backend": {
+      "enabled": true,
+      "provider": "APPWRITE",
+      "database_id": "gm_vip_database",
+      "members_table": "members",
+      "history_table": "history",
+
+      "authentication_required": true,
+      "verify_player_identity": true,
+      "verify_server_id": true,
+      "verify_account_id": true,
+
+      "store_verified_players": true,
+      "store_verification_history": true
+    },
+
+    "official_api": {
+      "enabled": false,
+      "provider": "OFFICIAL_MLBB_API",
+      "endpoint": null,
+      "authentication_required": true,
+      "identity_verification": true,
+      "rank_verification": true,
+      "server_verification": true,
+      "match_status_verification": true
+    },
+
+    "player_identity": {
+      "enabled": true,
+      "account_id_required": true,
+      "server_id_required": true,
+      "unique_identity": true,
+      "prevent_duplicate_players": true,
+      "reject_invalid_identity": true
+    },
+
+    "player_status": {
+      "online_detection": false,
+      "offline_detection": false,
+      "match_detection": false,
+      "room_membership_detection": true,
+      "verification_source": "APPWRITE_ROOM_DATABASE"
+    },
+
+    "rank_detection": {
+      "enabled": false,
+      "automatic_detection": false,
+      "official_api_required": true,
+      "fake_rank_data": false
+    },
+
+    "synchronization": {
+      "enabled": true,
+      "provider": "APPWRITE",
+      "automatic_sync": true,
+      "refresh_interval_seconds": 60,
+      "prevent_duplicate_sync": true,
+      "preserve_existing_data": true
+    },
+
+    "security": {
+      "verify_identity": true,
+      "reject_unverified_players": true,
+      "reject_fake_responses": true,
+      "require_https": true,
+      "never_fake_connected": true,
+      "never_modify_game_process": true,
+      "never_inject_game_memory": true
+    },
+
+    "response": {
+      "identity_status": "PENDING_VERIFICATION",
+      "external_detection_status": "NOT_AVAILABLE",
+      "official_api_status": "NOT_CONFIGURED",
+      "rank_status": "NOT_VERIFIED",
+      "match_status": "NOT_AVAILABLE"
+    }
+  }
+}
 
   "room_integration": {
     "enabled": true,
@@ -441,7 +525,6 @@
     }
   },
 
-  {
   "game_launcher": {
     "enabled": true,
     "status": "active",
@@ -449,115 +532,6 @@
     "launch_enabled": true,
 
     "automatic_game_injection": true,
-
-    "launch_sequence": {
-      "enabled": true,
-      "order": [
-        "GITHUB_CONNECT",
-        "GITHUB_CONFIG_VERIFY",
-        "APPWRITE_CONNECT",
-        "APPWRITE_SESSION_VERIFY",
-        "APPWRITE_DATABASE_VERIFY",
-        "MLBB_PACKAGE_VERIFY",
-        "MLBB_LAUNCH"
-      ],
-      "stop_on_configuration_error": true,
-      "stop_on_authentication_error": true,
-      "stop_on_database_error": true
-    },
-
-    "github_connection": {
-      "enabled": true,
-      "provider": "GITHUB_RAW",
-      "auto_connect": true,
-      "verify_https": true,
-      "require_http_200": true,
-      "verify_json": true,
-      "verify_project": true,
-      "verify_package": true,
-      "timeout_seconds": 15,
-      "retry_enabled": true,
-      "max_retries": 3,
-      "retry_interval_seconds": 3
-    },
-
-    "appwrite_connection": {
-      "enabled": true,
-      "provider": "APPWRITE",
-      "auto_connect": true,
-      "verify_https": true,
-      "verify_project_id": true,
-      "verify_authentication": true,
-      "verify_database": true,
-      "verify_rooms_table": true,
-      "timeout_seconds": 15,
-      "retry_enabled": true,
-      "max_retries": 3,
-      "retry_interval_seconds": 3
-    },
-
-    "server_connection": {
-      "enabled": true,
-      "auto_connect": true,
-      "connect_before_launch": true,
-      "require_real_response": true,
-      "verify_server_response": true,
-      "reconnect_on_failure": true,
-      "connection_timeout": 15000,
-      "retry_enabled": true,
-      "max_retries": 3,
-      "retry_interval": 3000
-    },
-
-    "launch_monitor": {
-      "enabled": true,
-      "detect_game_start": true,
-      "detect_game_running": true,
-      "monitor_package": "com.mobile.legends",
-      "monitor_launch_result": true
-    },
-
-    "connection_status": {
-      "enabled": true,
-      "show_connecting": true,
-      "show_connected": true,
-      "show_disconnected": true,
-      "show_authentication_status": true,
-      "show_database_status": true,
-      "verify_server_response": true,
-      "never_fake_connected": true
-    },
-
-    "failure_handling": {
-      "enabled": true,
-      "launch_game_if_server_offline": false,
-      "show_error_message": true,
-      "preserve_game_session": true,
-      "automatic_retry": true,
-      "maximum_retries": 3,
-      "retry_delay_seconds": 3
-    },
-
-    "security": {
-      "enabled": true,
-      "verify_target_package": true,
-      "require_official_game_package": true,
-      "require_https": true,
-      "reject_invalid_server_response": true,
-      "never_fake_active": true,
-      "never_modify_game_process": true,
-      "never_inject_game_memory": true
-    },
-
-    "result": {
-      "github_status": "PENDING_VERIFICATION",
-      "appwrite_status": "PENDING_VERIFICATION",
-      "database_status": "PENDING_VERIFICATION",
-      "game_status": "NOT_LAUNCHED",
-      "injection_status": "NOT_AVAILABLE"
-    }
-  }
-}
 
     "server_connection": {
       "enabled": true,
