@@ -1,26 +1,43 @@
 {
-  "schema_version": 4,
-  "project": "TOOL VIP ROOM WANGI",
+"schema_version": 4,
+"project": "TOOL VIP ROOM WANGI",
+"version": "5.4.0",
+"status": "active",
+"platform": "ANDROID",
+"protocol": "HTTPS",
 
-  "player_detection": {
-    "enabled": true,
-    "provider": "OFFICIAL_API_REQUIRED",
-    "status": "backend_required",
-    "detection_scope": "EXTERNAL_PLAYER_VERIFICATION",
-    "external_mlbb_detection": false,
-    "external_api_integration": true,
-    "fake_player_data": false,
-    "allow_unverified_identity": false
-  },
+"github": {
+"enabled": true,
+"provider": "GITHUB",
+"repository": "gilang172000/GM-SCRIPT-SERVER",
+"branch": "main",
+"config_path": "config/server.json",
+"raw_url": "https://raw.githubusercontent.com/gilang172000/GM-SCRIPT-SERVER/main/config/server.json",
+"check_interval_seconds": 60,
+"verify_ssl": true
+},
 
-  "appwrite": {
-    "enabled": true,
-    "endpoint": "https://sgp.cloud.appwrite.io/v1",
-    "project_id": "6b37c172003778d6756f",
-    "database_id": "gm_vip_database",
-    "rooms_table_id": "rooms",
-    "members_table_id": "members",
-    "history_table_id": "history",
-    "parties_table_id": "parties"
-  }
+"appwrite": {
+"enabled": true,
+"provider": "APPWRITE",
+"endpoint": "https://sgp.cloud.appwrite.io/v1",
+"project_id": "6b37c172003778d6756f",
+"database_id": "gm_vip_database",
+"rooms_table_id": "rooms",
+"members_table_id": "members",
+"history_table_id": "history",
+"parties_table_id": "parties",
+"authentication_required": true
+},
+
+"player_detection": {
+"enabled": true,
+"provider": "OFFICIAL_API_REQUIRED",
+"status": "backend_required",
+"detection_scope": "EXTERNAL_PLAYER_VERIFICATION",
+"external_mlbb_detection": false,
+"external_api_integration": true,
+"fake_player_data": false,
+"allow_unverified_identity": false
+}
 }
